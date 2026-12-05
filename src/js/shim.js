@@ -181,7 +181,7 @@ export function buildUI() {
           box.querySelectorAll('script, style').forEach((n) => n.remove());
         })
         .catch(() => {
-          box.textContent = rc.get_label('errorloadingheaders') || 'Could not load headers';
+          box.textContent = rc.get_label('errorloadingheaders');
         });
       return handle ? false : false;
     },

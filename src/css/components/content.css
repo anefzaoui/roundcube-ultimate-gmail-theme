@@ -680,6 +680,11 @@
     color: var(--color-on-surface);
   }
 
+  /* Gmail's lowercase "to …": Roundcube's label is capitalised ("To", "An") */
+  .gm-msg-to > span::first-letter {
+    text-transform: lowercase;
+  }
+
   .gm-msg-to .ico {
     font-size: 18px;
     transition: transform 150ms var(--ease-standard);
