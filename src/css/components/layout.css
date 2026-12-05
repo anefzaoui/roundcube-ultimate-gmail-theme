@@ -303,6 +303,7 @@
       cursor: col-resize;
       z-index: 25;
       touch-action: none;
+      outline: none;
     }
 
     body:not(.layout-list) #layout-list + #layout-content > .gm-pane-resizer::before {
@@ -328,15 +329,17 @@
     }
 
     body:not(.layout-list) #layout-list + #layout-content > .gm-pane-resizer:hover::before,
+    body:not(.layout-list) #layout-list + #layout-content > .gm-pane-resizer:focus-visible::before,
     html.gm-resizing
       body:not(.layout-list)
       #layout-list
       + #layout-content
       > .gm-pane-resizer::before {
-      background: rgb(26 115 232 / 0.25);
+      background: color-mix(in srgb, var(--color-primary) 25%, transparent);
     }
 
     body:not(.layout-list) #layout-list + #layout-content > .gm-pane-resizer:hover::after,
+    body:not(.layout-list) #layout-list + #layout-content > .gm-pane-resizer:focus-visible::after,
     html.gm-resizing
       body:not(.layout-list)
       #layout-list

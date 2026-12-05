@@ -243,6 +243,12 @@
     max-width: 90vw;
   }
 
+  /* The list also carries .gm-menu (menu.css, z-index 900, later in the cascade): this stronger
+     selector keeps it above dialogs (.gm-scrim 1100) and toasts (1200), below tooltips (1400). */
+  .gm-select-list.gm-menu {
+    z-index: 1350;
+  }
+
   .gm-select-list.gm-open {
     display: block;
   }

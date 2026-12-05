@@ -85,21 +85,62 @@ function initPaneResizer() {
     if (layoutEl.style.getPropertyValue('--gm-list-width')) applySaved();
   });
 
-  const resizer = document.createElement('div');
-  resizer.className = 'gm-pane-resizer';
-  resizer.setAttribute('role', 'separator');
-  resizer.setAttribute('aria-orientation', 'vertical');
-  resizer.title = 'Panel genişliğini ayarlamak için sürükleyin (Sıfırlamak için çift tıklayın)';
-  contentEl.prepend(resizer);
-
-  resizer.addEventListener('dblclick', (e) => {
-    e.preventDefault();
+  const saveWidth = (width) => {
+    try {
+      localStorage.setItem(storageKey, String(Math.round(width)));
+    } catch {
+      /* ignore */
+    }
+  };
+  const resetWidth = () => {
     layoutEl.style.removeProperty('--gm-list-width');
     try {
       localStorage.removeItem(storageKey);
     } catch {
       /* ignore */
     }
+  };
+
+  // Skin-only strings use the skin's English fallback until a localized label exists.
+  const label = (name, fallback) => {
+    const s = window.rcmail?.get_label?.(name);
+    return s && s !== name ? s : fallback;
+  };
+  const resizer = document.createElement('div');
+  resizer.className = 'gm-pane-resizer';
+  resizer.setAttribute('role', 'separator');
+  resizer.setAttribute('aria-orientation', 'vertical');
+  resizer.setAttribute('aria-controls', 'layout-list');
+  resizer.tabIndex = 0;
+  resizer.title = label(
+    'gm_pane_resize',
+    'Drag or use the arrow keys to resize. Double-click or Home to reset.'
+  );
+  resizer.setAttribute('aria-label', resizer.title);
+  contentEl.prepend(resizer);
+
+  resizer.addEventListener('dblclick', (e) => {
+    e.preventDefault();
+    resetWidth();
+  });
+
+  // keyboard: Left/Right move the split by 16px (64px with Shift), Home resets it
+  resizer.addEventListener('keydown', (e) => {
+    if (e.key === 'Home') {
+      e.preventDefault();
+      resetWidth();
+      return;
+    }
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    e.preventDefault();
+    const step = (e.shiftKey ? 64 : 16) * (e.key === 'ArrowLeft' ? -1 : 1);
+    // the grid animates column changes: start from the last value set, not the moving width
+    const current =
+      parseFloat(layoutEl.style.getPropertyValue('--gm-list-width')) ||
+      listEl.getBoundingClientRect().width;
+    const width = clampWidth(current + step);
+    layoutEl.style.setProperty('--gm-list-width', `${width}px`);
+    saveWidth(width);
   });
 
   resizer.addEventListener('pointerdown', (e) => {
@@ -125,11 +166,7 @@ function initPaneResizer() {
       window.removeEventListener('pointerup', onEnd);
       window.removeEventListener('pointercancel', onEnd);
       html.classList.remove('gm-resizing');
-      try {
-        localStorage.setItem(storageKey, String(Math.round(currentWidth)));
-      } catch {
-        /* ignore */
-      }
+      saveWidth(currentWidth);
     };
 
     window.addEventListener('pointermove', onMove);
