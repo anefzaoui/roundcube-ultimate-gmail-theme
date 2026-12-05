@@ -299,8 +299,19 @@ and phone in both themes. Record behavior changes in the relevant documentation.
 
 ## License
 
-**Creative Commons Attribution-ShareAlike 3.0**, as declared by the skin metadata. The templates
-started from Roundcube's Elastic skin; retain the existing upstream attribution and license notices.
+**Creative Commons Attribution-ShareAlike 3.0 Unported** (CC BY-SA 3.0), as declared in
+`skin/meta.json`. The full legal text is in [LICENSE](LICENSE). You may copy, adapt and share the
+theme, also commercially, as long as you credit its authors and share your changes under the same
+licence.
+
+**Credit to Elastic.** The templates started from Roundcube's
+[Elastic](https://github.com/roundcube/roundcubemail/tree/master/skins/elastic) skin by Aleksander
+Machniak and the Roundcube Dev Team, also licensed CC BY-SA 3.0. Elastic stays this theme's base
+(`"extends": "elastic"`); keep its attribution and the upstream licence notices when you reuse the
+templates.
+
+Bundled third-party assets keep their own licences: Roboto Flex (SIL Open Font License 1.1) and
+Material Symbols (Apache License 2.0).
 
 Maintained by **[Ahmed Nefzaoui](https://github.com/anefzaoui)**.
 
