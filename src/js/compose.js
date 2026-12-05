@@ -52,13 +52,17 @@ export const compose = {
   },
 
   toggle_toolbar() {
-    html.classList.toggle('gm-editor-toolbar-hidden');
-    const ed = window.rcmail?.editor?.editor;
-    if (ed && !window.rcmail.editor.is_html()) {
-      // plain text → switch to HTML (Gmail has formatting on by default)
-      window.rcmail.command('toggle-editor', { id: 'composebody', html: true });
+    const rc = window.rcmail;
+    // Core's editor wrapper only has a TinyMCE instance (rc.editor.editor) in HTML mode, and
+    // is_html() is exactly "that instance exists". A new message starts in plain text, so the
+    // button must switch to HTML first (Gmail has formatting on by default); once in HTML mode
+    // it shows and hides the formatting toolbar.
+    if (rc?.editor && !rc.editor.is_html()) {
+      rc.command('toggle-editor', { id: rc.env.composebody || 'composebody', html: true });
       html.classList.remove('gm-editor-toolbar-hidden');
+      return false;
     }
+    html.classList.toggle('gm-editor-toolbar-hidden');
     return false;
   },
 
