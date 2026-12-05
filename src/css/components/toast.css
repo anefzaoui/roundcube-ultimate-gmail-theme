@@ -1,4 +1,5 @@
-/* Snackbars: bottom-left, inverse surface, 52px, action text in inverse-primary. */
+/* Snackbars: bottom-left (clear of the header's controls), inverse surface, 48px, status icon on
+   the left, close button on the far right. */
 @layer components {
   #messagestack,
   .gm-toasts {
@@ -18,12 +19,12 @@
   .gm-toast {
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: 12px;
     width: max-content;
     max-width: 100%;
     min-width: 280px;
     min-height: 48px;
-    padding: 12px 8px 12px 24px;
+    padding: 10px 8px 10px 16px;
     border-radius: var(--radius-sm);
     background: var(--color-inverse-surface);
     color: var(--color-inverse-on-surface);
@@ -59,14 +60,23 @@
     color: #4a3800;
   }
 
-  #messagestack > div.confirmation::before,
-  .gm-toast.confirmation::before,
-  #messagestack > div.error::before,
-  .gm-toast.error::before {
+  #messagestack > div:not(.loading)::before,
+  .gm-toast:not(.loading)::before {
     font-family: var(--font-icons);
     font-size: 20px;
     line-height: 1;
+    flex-shrink: 0;
+    content: var(--ico-info);
+  }
+
+  #messagestack > div.confirmation::before,
+  .gm-toast.confirmation::before {
     content: var(--ico-check-circle);
+  }
+
+  #messagestack > div.warning::before,
+  .gm-toast.warning::before {
+    content: var(--ico-warning);
   }
 
   #messagestack > div.error::before,
@@ -95,6 +105,8 @@
     place-items: center;
     width: 32px;
     height: 32px;
+    margin-left: auto;
+    flex-shrink: 0;
     border-radius: 50%;
     color: inherit;
   }
