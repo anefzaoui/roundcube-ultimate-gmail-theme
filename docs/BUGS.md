@@ -20,7 +20,8 @@ See the [UI audit](UI-AUDIT-2026-09-11.md) for coverage and recorded verificatio
 ## Fixed since the first release
 
 - The compose formatting button now switches a new plain-text message to the HTML editor;
-  it used to do nothing until the message was already in HTML (#6).
+  it used to do nothing until the message was already in HTML (#6). Switching back to plain
+  text asks for confirmation in the skin's dialog instead of being cancelled silently.
 
 ## Open UI checks
 
