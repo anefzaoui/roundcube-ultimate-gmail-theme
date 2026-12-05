@@ -17,6 +17,11 @@
 
 See the [UI audit](UI-AUDIT-2026-09-11.md) for coverage and recorded verification.
 
+## Fixed since the first release
+
+- The compose formatting button now switches a new plain-text message to the HTML editor;
+  it used to do nothing until the message was already in HTML (#6).
+
 ## Open UI checks
 
 - The reported small white mark below Inbox was not reproduced; it is not claimed fixed.
