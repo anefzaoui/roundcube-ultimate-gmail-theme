@@ -357,8 +357,10 @@
     margin: 8px 0 16px;
   }
 
+  /* Core already turns plain text into HTML (rcube_text2html: <div class="pre">, a <br> per
+     line, &nbsp; for runs of spaces), so whitespace collapses here: pre-wrap would draw every
+     line break twice (the <br> and the newline after it). */
   #messagebody div.message-part {
-    white-space: pre-wrap;
     font-family: var(--font-sans);
   }
 
