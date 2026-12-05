@@ -252,7 +252,10 @@
   }
 
   body.task-mail.action-show:not(.extwin) #layout-content > .header > .button.icon.back-list-button,
-  body.task-mail.action-compose:not(.extwin) #layout-content > .header > .button.icon.back-list-button {
+  body.task-mail.action-compose:not(.extwin)
+    #layout-content
+    > .header
+    > .button.icon.back-list-button {
     display: inline-flex;
   }
 
