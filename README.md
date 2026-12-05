@@ -6,7 +6,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/Roundcube-1.7.x-37BEFF?logo=roundcube&logoColor=white" alt="Roundcube 1.7.x">
-  <img src="https://img.shields.io/badge/Node.js-24%2B-339933?logo=nodedotjs&logoColor=white" alt="Node.js 24+ for building">
+  <img src="https://img.shields.io/badge/Node.js-24.15%2B_%7C_26%2B-339933?logo=nodedotjs&logoColor=white" alt="Node.js 24.15+ or 26+ for building">
   <img src="https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?logo=tailwindcss&logoColor=white" alt="Tailwind CSS v4">
   <img src="https://img.shields.io/badge/JavaScript-vanilla-F7DF1E?logo=javascript&logoColor=black" alt="Vanilla JavaScript UI">
   <a href="#license"><img src="https://img.shields.io/badge/License-CC_BY--SA_3.0-lightgrey" alt="Creative Commons Attribution-ShareAlike 3.0"></a>
@@ -50,7 +50,7 @@ By **[Ahmed Nefzaoui](https://github.com/anefzaoui)** · `roundcube-ultimate-gma
 
 - **Roundcube 1.7.x**, already installed and configured for your IMAP/SMTP server.
 - **Elastic installed alongside this skin** — plugin templates can inherit from it.
-- **Node.js 24+ and npm** on the machine that builds the assets. Node is not required to serve the built theme.
+- **Node.js 24.15+ (or 26+) and npm** on the machine that builds the assets. Node is not required to serve the built theme.
 - **Bash and rsync** if you use the included deployment helper.
 
 ### 🛠️ Build from source
@@ -299,8 +299,19 @@ and phone in both themes. Record behavior changes in the relevant documentation.
 
 ## License
 
-**Creative Commons Attribution-ShareAlike 3.0**, as declared by the skin metadata. The templates
-started from Roundcube's Elastic skin; retain the existing upstream attribution and license notices.
+**Creative Commons Attribution-ShareAlike 3.0 Unported** (CC BY-SA 3.0), as declared in
+`skin/meta.json`. The full legal text is in [LICENSE](LICENSE). You may copy, adapt and share the
+theme, also commercially, as long as you credit its authors and share your changes under the same
+licence.
+
+**Credit to Elastic.** The templates started from Roundcube's
+[Elastic](https://github.com/roundcube/roundcubemail/tree/master/skins/elastic) skin by Aleksander
+Machniak and the Roundcube Dev Team, also licensed CC BY-SA 3.0. Elastic stays this theme's base
+(`"extends": "elastic"`); keep its attribution and the upstream licence notices when you reuse the
+templates.
+
+Bundled third-party assets keep their own licences: Roboto Flex (SIL Open Font License 1.1) and
+Material Symbols (Apache License 2.0).
 
 Maintained by **[Ahmed Nefzaoui](https://github.com/anefzaoui)**.
 

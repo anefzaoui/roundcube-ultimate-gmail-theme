@@ -141,9 +141,22 @@ export function installCoreOverrides() {
     }
     return origCheck.call(this, cmd);
   };
+  // Core passes { html: true|false } and its format converter asks a native confirm() the first
+  // time it converts text; window.confirm is disabled below, which would cancel that first switch.
   const origToggle = rcmail.toggle_editor;
-  rcmail.toggle_editor = function (props, obj, e) {
-    if (props?.mode === 'plain' && !this.env.editor_warned && this.editor?.get_content?.()) {
+  rcmail.toggle_editor = function (props = {}, obj, e) {
+    if (props.html) {
+      // plain → HTML loses nothing: no warning, and the warning stays due for HTML → plain
+      const warned = this.env.editor_warned;
+      this.env.editor_warned = true;
+      try {
+        return origToggle.call(this, props, obj, e);
+      } finally {
+        this.env.editor_warned = warned;
+      }
+    }
+    const content = this.editor?.is_html?.() ? this.editor.get_content() : '';
+    if (!this.env.editor_warned && content.replace(/<[^>]+>|&nbsp;|\s/g, '')) {
       modal.confirm(label('editorwarning')).then((ok) => {
         if (ok) {
           this.env.editor_warned = true;
