@@ -254,7 +254,13 @@ function buildSummary() {
     el.querySelector('.gm-msg-flags').append(i);
   }
   const toBtn = el.querySelector('.gm-msg-to');
-  toBtn.innerHTML = `<span>${toLabel ? `${label('to')} ${toLabel}` : label('details') || 'Details'}</span><i class="ico ico-arrow-drop-down" aria-hidden="true"></i>`;
+  // recipient names come from the message: text nodes only, never markup
+  const toText = document.createElement('span');
+  toText.textContent = toLabel ? `${label('to')} ${toLabel}` : label('details');
+  const caret = document.createElement('i');
+  caret.className = 'ico ico-arrow-drop-down';
+  caret.setAttribute('aria-hidden', 'true');
+  toBtn.replaceChildren(toText, caret);
   toBtn.addEventListener('click', () => {
     const open = details.classList.toggle('details');
     toBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
