@@ -50,6 +50,15 @@ keeps the recipient picker inside its compose frame, where the core contact-list
 The picker reuses `#recipient-dialog`, passes the explicit To/Cc/Bcc field to `add-recipient`, and
 dispatches native `change` for chip synchronization after core's jQuery event.
 
+`quick-settings.js`: the header's gear opens a Quick settings side panel (Gmail's) instead of
+leaving the page; without JS it stays the link to Settings. Density (Default / Comfortable /
+Compact) is a skin cookie `gmDensity` set with `rcmail.set_cookie` and applied as
+`html.density-*` before first paint by `layout.html` (core's `save-pref` only accepts whitelisted
+names); Theme writes `colorMode` through `theme.js` (shown only with `dark_mode_support`);
+Conversation view calls core's `set_list_options(…, threads)` and appears only in the mail list
+when the server can thread. "See all settings" runs core's `settings` command. The header's
+separate theme button is gone (Quick settings has the choice).
+
 `controls.js` keeps the original form fields as submission values. Single-select wrappers follow
 visibility, disabled options/optgroups and dynamic plugin changes; multi-selects use accessible
 toggle rows with arrow/Home/End keyboard navigation. Portalled dropdowns stay within the viewport
