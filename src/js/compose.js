@@ -216,7 +216,8 @@ export const compose = {
         // into the same light card as the reading pane (embed.css), so the quote stays readable
         ed.on?.('init SetContent', () => {
           const doc = ed.getDoc?.();
-          if (doc?.body) doc.documentElement.classList.toggle('gm-own-colors', hasOwnColours(doc.body));
+          if (!doc?.body) return;
+          doc.documentElement.classList.toggle('gm-own-colors', hasOwnColours(doc.body));
         });
         if (typeof prevSetup === 'function') prevSetup(ed);
       };
