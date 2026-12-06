@@ -62,8 +62,11 @@ function decorateRow(row) {
     subjectCell.style.setProperty('padding-inline-start', indent, 'important');
     subjectCell.classList.add('gm-thread-child');
   }
-  // subjects and names read in their own direction (an Arabic subject in an English list)
-  for (const t of subjectCell.querySelectorAll(':scope > .subject a, :scope > .fromto')) {
+  // subjects and names read in their own direction (an Arabic subject in an English list); set on
+  // the inline text, so the bidi order is right while the column keeps the UI's alignment
+  for (const t of subjectCell.querySelectorAll(
+    ':scope > .subject a, :scope > .fromto .adr, :scope > .fromto > span:not(.adr)'
+  )) {
     t.setAttribute('dir', 'auto');
   }
 
