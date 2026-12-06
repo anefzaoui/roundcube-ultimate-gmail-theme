@@ -99,15 +99,25 @@
     flex: 1 1 auto;
     min-width: 0;
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
     gap: 4px;
   }
 
-  /* the recipient chips keep room for an address; long Cc/Bcc labels (Arabic, German) wrap
-     onto their own line at the end instead of squeezing the chips to nothing on phones */
-  .gm-hfield > .recipient-input {
-    flex-basis: 180px;
+  /* phones: the recipient chips get the whole line and the contact/Cc/Bcc buttons sit on their
+     own line at the end, so long labels (Arabic, German) can't squeeze the chips to nothing */
+  @media (width <= 600px) {
+    .gm-hfield:has(> .recipient-input) {
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .gm-hfield > .recipient-input {
+      flex-basis: 100%;
+    }
+
+    .gm-hfield:has(> .recipient-input) > .gm-hlinks {
+      margin-inline-start: 0;
+    }
   }
 
   .gm-hfield > input,
