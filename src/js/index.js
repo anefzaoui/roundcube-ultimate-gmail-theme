@@ -3,6 +3,7 @@
 // core override is in place when Roundcube boots. No jQuery, no third-party UI code.
 import { layout } from './layout.js';
 import { theme } from './theme.js';
+import { quickSettings } from './quick-settings.js';
 import { popup } from './popup.js';
 import { toast } from './toast.js';
 import { controls } from './controls.js';
@@ -35,6 +36,7 @@ unload.init();
 
 const boot = () => {
   toast.init();
+  quickSettings.init();
   controls.init();
   avatars.init();
   mailUI.init();

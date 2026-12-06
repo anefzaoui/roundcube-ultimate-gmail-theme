@@ -1,4 +1,14 @@
 <roundcube:add_label name="back" />
+<roundcube:add_label name="gm_quicksettings" />
+<roundcube:add_label name="gm_allsettings" />
+<roundcube:add_label name="gm_density" />
+<roundcube:add_label name="gm_density_default" />
+<roundcube:add_label name="gm_density_comfortable" />
+<roundcube:add_label name="gm_density_compact" />
+<roundcube:add_label name="gm_theme" />
+<roundcube:add_label name="gm_theme_system" />
+<roundcube:add_label name="gm_conversationview" />
+<roundcube:add_label name="gm_conversationview_hint" />
 <roundcube:add_label name="errortitle" />
 <roundcube:add_label name="options" />
 <roundcube:add_label name="plaintoggle" />
@@ -63,6 +73,10 @@
             if (dark) h.className += ' dark-mode';
             if (window.frameElement && window.frameElement.classList.contains('gm-cwin-frame')) h.className += ' gm-in-popup';
             h.setAttribute('data-theme', m);
+            h.setAttribute('data-gm-themes', '1');
+            /* list density from Quick settings: default | comfortable | compact */
+            var d = (document.cookie.match(/(?:^|;\s*)gmDensity=(comfortable|compact)/) || [])[1];
+            if (d) h.className += ' density-' + d;
         } catch (e) {}
     })();
     </script>

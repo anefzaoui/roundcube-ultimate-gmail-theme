@@ -7,6 +7,8 @@ cd "$(dirname "$0")/.."
 fail=0
 check() { if grep -q "$2" "$RC/$1"; then echo "ok   $1: $2"; else echo "MISS $1: $2"; fail=1; fi; }
 check program/js/app.js "this.show_popup_dialog = function"
+check program/js/app.js "this.set_list_options = function"
+check program/js/app.js "this.set_cookie = function"
 check program/js/app.js "triggerEvent('dialog-open'"
 check program/js/app.js "if (!window.onbeforeunload)"
 check program/js/app.js "triggerEvent('msglist_layout'"

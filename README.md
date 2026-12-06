@@ -26,7 +26,7 @@ By **[Ahmed Nefzaoui](https://github.com/anefzaoui)** · `roundcube-ultimate-gma
 ## Features
 
 - 📬 **A Gmail-inspired inbox** — sender initials, read/unread states, stars, attachment indicators and row actions.
-- 🌗 **Light, dark and system appearance** — coordinated colors across the main window, settings frames and editor.
+- 🌗 **Quick settings** — the gear opens a side panel with list density (default, comfortable, compact), light, dark or system appearance and conversation view; colors stay coordinated across the main window, settings frames and editor.
 - 📱 **Desktop, tablet and phone layouts** — a collapsible desktop sidebar, mobile folder drawer and touch selection.
 - ✍️ **Floating compose window** — minimize, expand and keep your inbox in view while writing.
 - 💾 **Draft-aware closing** — save, discard or keep editing; a failed save leaves your message open.
@@ -110,7 +110,7 @@ identifiers preserves template, asset and plugin integration paths.
 1. **Find your way around.** Folders on the left, the message list in the middle and the reading
    pane on the right (Roundcube's widescreen layout, the only one the theme draws). Drag the
    divider to resize the panes; narrow screens switch to a single main panel with a folder drawer.
-2. **Set your appearance.** The header's appearance button cycles through system, light and dark mode.
+2. **Set your appearance.** The gear opens Quick settings: list density, light, dark or system theme and conversation view. **See all settings** opens Roundcube's full settings.
 3. **Make room for your mail.** Collapse the sidebar on desktop, or use the menu button to open folders on mobile.
 4. **Write a message.** Use Compose, add recipients as chips, and open Cc/Bcc when needed. The floating
    editor can be minimized or expanded.
