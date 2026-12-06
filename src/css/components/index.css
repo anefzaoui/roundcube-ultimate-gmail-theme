@@ -11,6 +11,7 @@
 @import './toast.css';
 @import './list.css';
 @import './listing.css';
+@import './search-chips.css';
 @import './content.css';
 @import './message-colors.css';
 @import './settings.css';
@@ -22,4 +23,3 @@
 @import './datetime.css';
 @import './tooltip.css';
 @import './ai.css';
-@import './search-chips.css';
