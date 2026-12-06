@@ -49,5 +49,5 @@ jobs:
       - uses: actions/checkout@v4
       - name: Verify the Roundcube core contracts this skin relies on
         run: |
-          git clone --depth=1 -b ${RC_VERSION:-1.7.4} https://github.com/roundcube/roundcubemail /tmp/rc
+          git clone --depth=1 -b ${RC_VERSION:-1.7.7} https://github.com/roundcube/roundcubemail /tmp/rc
           bash tools/check-core-contracts.sh /tmp/rc

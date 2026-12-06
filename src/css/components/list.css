@@ -187,33 +187,6 @@
     flex-shrink: 0;
   }
 
-  table.messagelist:not(.records-table) td.threads .threadtoggle {
-    width: 20px;
-    height: 20px;
-    color: var(--color-on-surface-variant);
-    cursor: pointer;
-  }
-
-  table.messagelist:not(.records-table) td.threads .threadtoggle::before {
-    font-family: var(--font-icons);
-    font-size: 20px;
-    line-height: 1;
-    content: var(--ico-chevron-right);
-  }
-
-  table.messagelist:not(.records-table) td.threads .threadtoggle.expanded::before {
-    content: var(--ico-expand-more);
-  }
-
-  table.messagelist:not(.records-table) tr.thread.expanded td.threads .threadtoggle::before {
-    content: var(--ico-expand-more);
-  }
-
-  table.messagelist:not(.records-table) tr.thread-child > td.threads,
-  table.messagelist:not(.records-table) tr.thread.children > td.threads {
-    margin-left: 0;
-  }
-
   /* widescreen: the whole row lives in td.subject; spans inside carry the columns */
   table.messagelist:not(.records-table) td.subject {
     flex: 1 1 auto;

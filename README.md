@@ -48,7 +48,9 @@ By **[Ahmed Nefzaoui](https://github.com/anefzaoui)** · `roundcube-ultimate-gma
 
 ### Requirements
 
-- **Roundcube 1.7.x**, already installed and configured for your IMAP/SMTP server.
+- **Roundcube 1.7.x** (checked against 1.7.7, the latest release), already installed and configured
+  for your IMAP/SMTP server. Roundcube 1.7 itself needs PHP 8.1 or newer; the theme adds no PHP
+  requirement of its own.
 - **Elastic installed alongside this skin** — plugin templates can inherit from it.
 - **Node.js 24.15+ (or 26+) and npm** on the machine that builds the assets. Node is not required to serve the built theme.
 - **Bash and rsync** if you use the included deployment helper.
@@ -281,7 +283,8 @@ CPU quota and low process/I/O priority. Apply the same limits to the standalone 
 
 ## Status and compatibility
 
-The theme targets **Roundcube 1.7.x**. The recorded UI audit covers desktop, tablet and phone in
+The theme targets **Roundcube 1.7.x**; CI checks the core contracts it relies on against 1.7.7
+(`tools/check-core-contracts.sh`). The recorded UI audit covers desktop, tablet and phone in
 light and dark mode, plus mail workflows and shared-control checks. Other Roundcube versions and
 plugin combinations need their own verification.
 
