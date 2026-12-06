@@ -322,7 +322,7 @@
   html.nav-collapsed body.task-mail #layout-sidebar .listing.folderlist .unreadcount,
   html.nav-collapsed #layout-sidebar > .footer,
   html.nav-collapsed body.task-mail #layout-sidebar .listing.treelist .treetoggle,
-  html.nav-collapsed body.task-mail #layout-sidebar .listing.folderlist ul {
+  html.nav-collapsed body.task-mail #layout-sidebar .listing.folderlist ul ul {
     display: none;
   }
 
