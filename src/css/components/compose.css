@@ -326,6 +326,46 @@
     border-radius: 0;
   }
 
+  /* Elastic's plain-text editor toolbar (compose.html): plugins put buttons here, e.g. Roundcube
+     1.7's markdown_editor; hidden while empty and while the HTML editor is open */
+  .gm-editor-toolbar {
+    display: flex;
+    justify-content: flex-end;
+    gap: 4px;
+    padding: 4px 0 0;
+  }
+
+  .gm-editor-toolbar:empty,
+  #composebodycontainer:has(> .tox-tinymce) > .gm-editor-toolbar {
+    display: none;
+  }
+
+  .gm-editor-toolbar > a {
+    display: inline-grid;
+    place-items: center;
+    width: 36px;
+    height: 32px;
+    border-radius: var(--radius-pill);
+    color: var(--color-on-surface-variant);
+  }
+
+  .gm-editor-toolbar > a:hover {
+    background: var(--color-state-hover);
+    color: var(--color-on-surface);
+  }
+
+  .gm-editor-toolbar > a > svg {
+    width: 24px;
+    height: auto;
+    fill: currentcolor;
+  }
+
+  /* markdown_editor's CodeMirror editor takes the textarea's place */
+  #composebodycontainer > #markdown-editor-container {
+    flex: 1 1 auto;
+    min-height: 200px;
+  }
+
   /* ---- attachments ---- */
   .gm-attachments {
     padding: 4px 0 8px;
