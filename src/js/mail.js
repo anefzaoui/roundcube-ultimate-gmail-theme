@@ -221,15 +221,22 @@ function buildSummary() {
   const { name, email } = parseSender(from.querySelector('.rcmContactAddress'));
   const date =
     rows.date?.textContent.trim() || summary.querySelector('.date')?.textContent.trim() || '';
+  // each recipient's display name (core shows "Name <address>" when message_show_email is on),
+  // or the address's local part when there is no name
   const who = (cell) =>
-    [...(cell?.querySelectorAll('.rcmContactAddress') || [])].map((a) => a.textContent.trim());
+    [...(cell?.querySelectorAll('.rcmContactAddress') || [])].map((a) => {
+      const text = a.textContent.trim();
+      const email = (a.getAttribute('href') || '').replace(/^mailto:/i, '') || a.title || text;
+      const name = text.replace(/\s*<[^<>]*>$/, '').trim();
+      return { email, name: name && name !== email ? name : email.split('@')[0] };
+    });
   const me = window.rcmail?.env?.identities
     ? Object.values(window.rcmail.env.identities).map((i) => i.email)
     : [];
   const toList = [...who(rows.to), ...who(rows.cc)];
   const toLabel = toList.length
     ? toList
-        .map((t) => (me.includes(t) ? 'me' : t.split('@')[0]))
+        .map((r) => (me.includes(r.email) ? 'me' : r.name))
         .slice(0, 3)
         .join(', ') + (toList.length > 3 ? ` +${toList.length - 3}` : '')
     : '';
@@ -254,7 +261,13 @@ function buildSummary() {
     el.querySelector('.gm-msg-flags').append(i);
   }
   const toBtn = el.querySelector('.gm-msg-to');
-  toBtn.innerHTML = `<span>${toLabel ? `${label('to')} ${toLabel}` : label('details') || 'Details'}</span><i class="ico ico-arrow-drop-down" aria-hidden="true"></i>`;
+  // recipient names come from the message: text nodes only, never markup
+  const toText = document.createElement('span');
+  toText.textContent = toLabel ? `${label('to')} ${toLabel}` : label('details');
+  const caret = document.createElement('i');
+  caret.className = 'ico ico-arrow-drop-down';
+  caret.setAttribute('aria-hidden', 'true');
+  toBtn.replaceChildren(toText, caret);
   toBtn.addEventListener('click', () => {
     const open = details.classList.toggle('details');
     toBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
