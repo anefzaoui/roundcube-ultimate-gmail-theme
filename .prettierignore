@@ -11,3 +11,4 @@ tests/__screenshots__/
 package-lock.json
 CHANGELOG.md
 skin/templates/
+skin/localization/
