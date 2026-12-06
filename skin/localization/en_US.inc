@@ -23,6 +23,7 @@ $labels['gm_conversationview_hint'] = 'Group the messages of a conversation';
 $labels['minimize'] = 'Minimize';
 $labels['fullscreen'] = 'Full screen';
 $labels['errorloadingheaders'] = 'Could not load the headers';
+$labels['gm_anytime'] = 'Any time';
 $labels['hours'] = 'Hour';
 $labels['minutes'] = 'Minute';
 $labels['clear'] = 'Clear';

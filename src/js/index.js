@@ -25,6 +25,7 @@ import { ai } from './ai.js';
 import { apps } from './apps.js';
 import { avatarImages } from './avatar-images.js';
 import { messageColours } from './message-colors.js';
+import { searchChips } from './search-chips.js';
 
 window.UI = buildUI();
 
@@ -53,6 +54,7 @@ const boot = () => {
   apps.init();
   avatarImages.init();
   messageColours.init();
+  searchChips.init();
 };
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
 else boot();

@@ -15,6 +15,7 @@ $labels['gm_conversationview_hint'] = 'Nachrichten einer Unterhaltung gruppieren
 $labels['minimize'] = 'Minimieren';
 $labels['fullscreen'] = 'Vollbild';
 $labels['errorloadingheaders'] = 'Die Kopfzeilen konnten nicht geladen werden';
+$labels['gm_anytime'] = 'Beliebiger Zeitraum';
 $labels['hours'] = 'Stunde';
 $labels['minutes'] = 'Minute';
 $labels['clear'] = 'Löschen';
