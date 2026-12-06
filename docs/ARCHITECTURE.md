@@ -78,6 +78,12 @@ format each consumer expects), `loading.js` (skeleton overlays on content iframe
 (phone floating "+" proxying the hidden content toolbar's create action), `contact-dialog.js`
 ("add to address book" opens the framed contact form pre-filled in a modal).
 
+Phones and tablets (`mobile.js`): an extended Compose button on the mail list runs core's
+`compose` and shrinks to its pencil while the list scrolls down; it hides while rows are selected.
+On touch screens the letter avatar is the selection control: a tap is kept from list.js's row
+handlers and clicks core's own checkbox cell (`td.selection`, hidden), and a selected row shows a
+check in place of the letter.
+
 Elastic ABI kept in `shim.js` so plugin JS keeps working: `UI.show_popup`, `toggle_list_selection`,
 `switch_nav_list`, `smart_field_init/reset` (`smart-field.js` builds the `<id>_list` multi-input
 managesieve expects), `form_errors`, `recipient_selector`, `about_dialog`, …

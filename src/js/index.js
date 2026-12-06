@@ -22,6 +22,7 @@ import { datetime } from './datetime.js';
 import { tooltip } from './tooltip.js';
 import { contactDialog } from './contact-dialog.js';
 import { fab } from './fab.js';
+import { mobile } from './mobile.js';
 import { ai } from './ai.js';
 import { apps } from './apps.js';
 import { avatarImages } from './avatar-images.js';
@@ -51,6 +52,7 @@ const boot = () => {
   tooltip.init();
   contactDialog.init();
   fab.init();
+  mobile.init();
   ai.init();
   apps.init();
   avatarImages.init();
