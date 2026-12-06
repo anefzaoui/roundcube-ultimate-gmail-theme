@@ -648,6 +648,28 @@
     gap: 4px;
   }
 
+  /* Roundcube 1.7: <span class="suspicious-address-warning" title="…"> before a spoofed or
+     look-alike address (empty: the skin draws the glyph), in the summary and the details table */
+  .suspicious-address-warning {
+    display: inline-flex;
+    flex: none;
+    vertical-align: middle;
+    color: var(--color-error);
+    cursor: help;
+  }
+
+  .suspicious-address-warning::before {
+    content: var(--ico-warning);
+    font-family: var(--font-icons);
+    font-size: 18px;
+    line-height: 1;
+  }
+
+  .gm-msg-suspicious .gm-msg-email {
+    color: var(--color-error);
+    font-weight: 500;
+  }
+
   .gm-msg-date {
     margin-left: auto;
     padding-left: 12px;

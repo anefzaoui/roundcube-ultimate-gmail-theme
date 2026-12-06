@@ -256,6 +256,13 @@ function buildSummary() {
   el.querySelector('.gm-msg-name').textContent = name;
   if (email && email !== name) el.querySelector('.gm-msg-email').textContent = `<${email}>`;
   el.querySelector('.gm-msg-date').textContent = date;
+  // Roundcube 1.7 flags spoofed or look-alike senders with an empty warning span before the
+  // address (rcmail_action_mail_index::address_string): keep it in front of the name.
+  const fraud = from.querySelector('.suspicious-address-warning');
+  if (fraud) {
+    el.querySelector('.gm-msg-name').before(fraud.cloneNode(true));
+    el.classList.add('gm-msg-suspicious');
+  }
   // authres / other inline status glyphs from the one-liner
   for (const i of summary.querySelectorAll('.gm-authres, img.authres-status-img, img')) {
     el.querySelector('.gm-msg-flags').append(i);
