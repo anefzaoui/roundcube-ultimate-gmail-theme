@@ -1,0 +1,94 @@
+/* Right-to-left (Arabic, Hebrew, Persian, Urdu…). layout.html sets <html dir="rtl"> from the
+   session language; the component files use logical properties (inline-start/end), so most of
+   the layout mirrors on its own. This file holds what logical properties can't express:
+   direction-dependent glyphs, transforms and shadows. Icons that simply flip (reply, send, …)
+   are in generated/rtl-icons.css (tools/build-rtl.mjs). */
+@layer components {
+  /* glyph pairs: the opposite glyph instead of a flipped one (code points from icons.txt) */
+  html[dir='rtl'] {
+    --ico-chevron-left: '\e5cc';
+    --ico-chevron-right: '\e5cb';
+    --ico-back: '\e5cc';
+    --ico-arrow-back: '\e5c8';
+    --ico-arrow-forward: '\e5c4';
+    --ico-undo: '\e15a';
+    --ico-redo: '\e166';
+  }
+
+  html[dir='rtl'] .ico-chevron-left::before,
+  html[dir='rtl'] .ico-back::before {
+    content: '\e5cc';
+  }
+
+  html[dir='rtl'] .ico-chevron-right::before {
+    content: '\e5cb';
+  }
+
+  html[dir='rtl'] .ico-arrow-back::before {
+    content: '\e5c8';
+  }
+
+  html[dir='rtl'] .ico-arrow-forward::before {
+    content: '\e5c4';
+  }
+
+  html[dir='rtl'] .ico-undo::before {
+    content: '\e15a';
+  }
+
+  html[dir='rtl'] .ico-redo::before {
+    content: '\e166';
+  }
+
+  /* collapsed tree / thread toggles point towards the reading direction */
+  html[dir='rtl'] .listing.treelist .treetoggle.collapsed::before,
+  html[dir='rtl'] table.messagelist:not(.records-table) td.threads div.collapsed::before {
+    transform: rotate(90deg);
+  }
+
+  /* switches: the knob travels the other way */
+  html[dir='rtl'] input[type='checkbox'].gm-switch::before,
+  html[dir='rtl'] .custom-switch input[type='checkbox']::before {
+    transform: translateX(8px) scale(1);
+  }
+
+  html[dir='rtl'] input[type='checkbox'].gm-switch:checked::before,
+  html[dir='rtl'] .custom-switch input[type='checkbox']:checked::before {
+    transform: translateX(-8px) scale(1.2);
+  }
+
+  /* thread children: indent guide on the start edge (mail.js moves core's inline padding-left
+     to padding-inline-start) */
+  html[dir='rtl'] table.messagelist:not(.records-table) > tbody > tr > td.subject.gm-thread-child {
+    box-shadow: inset -2px 0 0 var(--color-outline-variant);
+  }
+
+  /* keyboard focus in generic lists: accent bar on the start edge */
+  html[dir='rtl'].kbd .listing:not(.messagelist):focus-within tr.focused,
+  html[dir='rtl'].kbd .listing:focus-within li.focused > a {
+    box-shadow: inset -3px 0 0 var(--color-primary);
+  }
+
+  /* the skeleton shimmer runs with the reading direction */
+  html[dir='rtl'] .gm-skel {
+    animation-direction: reverse;
+  }
+
+  /* phone/tablet drawer slides in from the right edge */
+  @media (width <= 1024px) {
+    html[dir='rtl'] #layout-menu {
+      transform: translateX(calc(100% + 24px));
+    }
+
+    html[dir='rtl'].nav-open #layout-menu {
+      transform: none;
+    }
+  }
+
+  /* numbers, addresses and dates that must not be reordered by the surrounding RTL text */
+  html[dir='rtl'] .rcmContactAddress,
+  html[dir='rtl'] input[type='email'],
+  html[dir='rtl'] .gm-account-email {
+    unicode-bidi: plaintext;
+  }
+}

@@ -57,7 +57,8 @@
     align-items: center;
     gap: 12px;
     height: 32px;
-    padding: 0 24px 0 16px;
+    padding-block: 0;
+    padding-inline: 16px 24px;
     color: var(--color-on-surface);
     font: 400 var(--text-base) / 20px var(--font-sans);
     text-decoration: none;
@@ -105,7 +106,7 @@
     content: var(--ico-chevron-right);
     font-family: var(--font-icons);
     font-size: 20px;
-    margin-left: auto;
+    margin-inline-start: auto;
     color: var(--color-on-surface-variant);
   }
 
@@ -191,7 +192,8 @@
     align-items: center;
     gap: 12px;
     height: 32px;
-    padding: 0 24px 0 48px;
+    padding-block: 0;
+    padding-inline: 48px 24px;
     color: var(--color-on-surface);
     font: 400 var(--text-base) / 20px var(--font-sans);
     text-decoration: none;
@@ -207,7 +209,8 @@
   .popupmenu .menu > ul > li.no-items,
   #responseslist > li.no-items,
   .popupmenu li.placeholder {
-    padding: 4px 24px 8px 48px;
+    padding-block: 4px 8px;
+    padding-inline: 48px 24px;
     color: var(--color-on-surface-variant);
     font-size: var(--text-sm);
   }

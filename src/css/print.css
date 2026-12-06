@@ -22,8 +22,8 @@ body {
 }
 
 .headers-table th {
-  text-align: left;
-  padding-right: 1em;
+  text-align: start;
+  padding-inline-end: 1em;
   font-weight: 700;
 }
 
@@ -43,9 +43,10 @@ a[href]::after {
 }
 
 #logo {
-  float: right;
+  float: inline-end;
   max-height: 32px;
-  margin: 0 0 12px 12px;
+  margin-block: 0 12px;
+  margin-inline: 12px 0;
 }
 
 #message-header h2.subject {
@@ -67,7 +68,8 @@ a[href]::after {
 }
 
 #message-header .header-headers table td.header-title {
-  padding: 2px 12px 2px 0;
+  padding-block: 2px;
+  padding-inline: 0 12px;
   color: #555;
   vertical-align: top;
 }

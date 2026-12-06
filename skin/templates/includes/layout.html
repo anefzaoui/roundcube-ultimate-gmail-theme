@@ -66,9 +66,9 @@
 <roundcube:add_label name="clear" />
 <roundcube:object name="doctype" value="html5" />
 <roundcube:if condition="!env:framed || env:extwin" />
-<html>
+<html dir="<roundcube:exp expression="preg_match('/^(ar|fa|he|ku_IQ|ps|sd|ug|ur|yi)(_|$)/', strval(session:language)) ? 'rtl' : 'ltr'" />">
 <roundcube:else />
-<html class="iframe">
+<html class="iframe" dir="<roundcube:exp expression="preg_match('/^(ar|fa|he|ku_IQ|ps|sd|ug|ur|yi)(_|$)/', strval(session:language)) ? 'rtl' : 'ltr'" />">
 <roundcube:endif />
 <head>
     <roundcube:object name="meta" />

@@ -17,4 +17,5 @@
 @import './base.css';
 @import './rc-compat/index.css';
 @import './components/index.css';
+@import './generated/rtl-icons.css';
 @import './plugin-overrides.css';

@@ -39,9 +39,10 @@ a {
 }
 
 blockquote {
-  margin: 0 0 0 4px;
-  padding-left: 12px;
-  border-left: 2px solid var(--color-outline-variant);
+  margin-block: 0;
+  margin-inline: 4px 0;
+  padding-inline-start: 12px;
+  border-inline-start: 2px solid var(--color-outline-variant);
   color: var(--color-on-surface-variant);
 }
 

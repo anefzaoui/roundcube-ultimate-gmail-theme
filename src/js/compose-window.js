@@ -1,6 +1,6 @@
-// Gmail-style quick compose: a floating window (bottom-right, 600×616) hosting Roundcube's compose
-// page in an iframe (extwin mode = no chrome), with minimize / full-screen / close. Multiple windows
-// stack to the left. Core is steered here by env.compose_extwin + our rcmail.open_window override.
+// Gmail-style quick compose: a floating window (bottom-right, bottom-left in RTL, 600×616) hosting
+// Roundcube's compose page in an iframe (extwin mode = no chrome), with minimize / full-screen /
+// close. Multiple windows stack towards the start side. Core is steered here by env.compose_extwin + our rcmail.open_window override.
 import { toast } from './toast.js';
 import { modal } from './modal.js';
 
@@ -22,11 +22,12 @@ function relayout() {
       w.el.dataset.state = 'min';
     }
   }
-  let right = GAP;
+  let offset = GAP;
   for (const w of windows) {
     if (w.state === 'full') continue;
-    w.el.style.right = `${right}px`;
-    right += width(w) + 12;
+    // logical: the end edge (right in LTR, left in RTL), like Gmail's mirrored layout
+    w.el.style.insetInlineEnd = `${offset}px`;
+    offset += width(w) + 12;
   }
   html.classList.toggle(
     'gm-cwin-fullscreen',

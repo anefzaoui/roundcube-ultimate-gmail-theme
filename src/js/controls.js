@@ -3,6 +3,7 @@
 // replaced: checkbox/radio via CSS (appearance:none), <select> via a button + our popup listbox,
 // <input type=file> via a styled trigger. Everything is keyboard accessible.
 import { escapeHtml } from './modal.js';
+import { isRtl } from './dir.js';
 
 let selectSeq = 0;
 
@@ -133,7 +134,9 @@ function enhanceSelect(sel) {
     list.style.minWidth = `${Math.min(r.width, availableWidth)}px`;
     list.style.maxWidth = `${availableWidth}px`;
     const listWidth = list.getBoundingClientRect().width;
-    list.style.left = `${Math.max(8, Math.min(r.left, document.documentElement.clientWidth - listWidth - 8))}px`;
+    // start-aligned with the field: left edges in LTR, right edges in RTL
+    const start = isRtl() ? r.right - listWidth : r.left;
+    list.style.left = `${Math.max(8, Math.min(start, document.documentElement.clientWidth - listWidth - 8))}px`;
     const below = window.innerHeight - r.bottom;
     const h = Math.min(list.scrollHeight, 360, Math.max(below - 8, r.top - 8));
     list.style.maxHeight = `${h}px`;

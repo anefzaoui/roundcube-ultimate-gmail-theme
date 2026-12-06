@@ -159,11 +159,13 @@ html #identity_switch_menu {
   float: none;
   position: relative;
   top: 0;
-  margin: 0 8px 0 0;
+  margin-block: 0;
+  margin-inline: 0 8px;
   width: auto;
   max-width: 240px;
   height: 36px !important;
-  padding: 0 36px 0 16px !important;
+  padding-block: 0 !important;
+  padding-inline: 16px 36px !important;
   border: 1px solid var(--color-outline-variant) !important;
   border-radius: 18px;
   background: transparent;
@@ -175,7 +177,7 @@ html #identity_switch_menu {
 html #identity_switch_menu::after {
   content: var(--ico-expand-more);
   position: absolute;
-  right: 8px;
+  inset-inline-end: 8px;
   top: 0;
   font-family: var(--font-icons);
   font-size: 20px;
@@ -188,7 +190,7 @@ html #identity_switch_menu:hover {
 html #identity_switch_dropdown {
   position: absolute;
   top: 44px;
-  left: 0;
+  inset-inline-start: 0;
   transform: none;
   margin: 0;
   width: 280px;
@@ -211,7 +213,8 @@ html #identity_switch_dropdown li {
 }
 html #identity_switch_dropdown a {
   display: block;
-  padding: 0 44px 0 16px;
+  padding-block: 0;
+  padding-inline: 16px 44px;
   color: var(--color-on-surface);
 }
 html #identity_switch_dropdown li:hover {
@@ -219,7 +222,7 @@ html #identity_switch_dropdown li:hover {
 }
 html #identity_switch_dropdown .unseen {
   top: 10px;
-  right: 12px;
+  inset-inline-end: 12px;
   line-height: 20px;
   border-radius: 10px;
   background: var(--color-primary);
@@ -264,7 +267,8 @@ html #tb-label-menu .toolbarmenu > li > a {
   gap: 12px;
   width: 100%;
   min-height: 40px;
-  padding: 0 20px 0 16px;
+  padding-block: 0;
+  padding-inline: 16px 20px;
   font: 400 var(--text-base) / 20px var(--font-sans);
   white-space: nowrap;
   text-decoration: none;

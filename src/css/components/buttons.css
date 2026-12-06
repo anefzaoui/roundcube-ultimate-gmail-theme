@@ -171,7 +171,7 @@
   .gm-btn .ico,
   .btn .ico {
     font-size: 18px;
-    margin-left: -4px;
+    margin-inline-start: -4px;
   }
 
   /* Elastic-style .btn.icon.search etc. — glyph via ::before */
@@ -219,7 +219,8 @@
     align-items: center;
     gap: 16px;
     height: 56px;
-    padding: 0 24px 0 16px;
+    padding-block: 0;
+    padding-inline: 16px 24px;
     margin: 8px 8px 16px;
     border-radius: var(--radius-lg);
     background: var(--color-secondary-container);
@@ -262,7 +263,7 @@
   .toolbar .dropbutton > a.dropdown {
     width: 32px;
     height: 32px;
-    margin-left: -10px;
+    margin-inline-start: -10px;
   }
 
   .toolbar .dropbutton > a.dropdown::before {
@@ -304,7 +305,7 @@
   .gm-fab {
     display: none;
     position: absolute;
-    right: 16px;
+    inset-inline-end: 16px;
     bottom: 16px;
     z-index: 30;
     width: 56px;

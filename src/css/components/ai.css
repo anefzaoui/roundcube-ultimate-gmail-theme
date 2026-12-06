@@ -23,7 +23,7 @@
   }
 
   .gm-ai-card-close {
-    margin-left: auto;
+    margin-inline-start: auto;
     width: 32px;
     height: 32px;
   }

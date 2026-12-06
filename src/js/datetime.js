@@ -3,6 +3,8 @@
 // original input stays in the DOM as the value carrier (plugins read it); we hide it, show a
 // button with the formatted value, and write back in the format each consumer expects:
 //   datetime-local → YYYY-MM-DDTHH:MM, date → YYYY-MM-DD, .datepicker → rcmail.env.date_format.
+import { isRtl } from './dir.js';
+
 const html = document.documentElement;
 let open = null;
 
@@ -215,7 +217,8 @@ function openPicker(input, btn, kind, jqFormat) {
   const r = btn.getBoundingClientRect();
   const w = el.offsetWidth;
   const h = el.offsetHeight;
-  const left = Math.min(r.left, document.documentElement.clientWidth - w - 8);
+  const start = isRtl() ? r.right - w : r.left;
+  const left = Math.min(start, document.documentElement.clientWidth - w - 8);
   let top = r.bottom + 4;
   if (top + h > window.innerHeight - 8) top = Math.max(8, r.top - h - 4);
   el.style.left = `${Math.max(8, left)}px`;
@@ -241,12 +244,10 @@ function openPicker(input, btn, kind, jqFormat) {
       e.preventDefault();
       closePicker();
       btn.focus();
-    } else if (cur && e.key === 'ArrowRight') {
+    } else if (cur && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
+      // the day grid follows the reading direction: "forward" is left in RTL
       e.preventDefault();
-      move(1);
-    } else if (cur && e.key === 'ArrowLeft') {
-      e.preventDefault();
-      move(-1);
+      move((e.key === 'ArrowRight') !== isRtl() ? 1 : -1);
     } else if (cur && e.key === 'ArrowDown') {
       e.preventDefault();
       move(7);

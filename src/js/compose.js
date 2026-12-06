@@ -3,6 +3,7 @@
 import { hasOwnColours } from './message-colors.js';
 import { modal } from './modal.js';
 import { recipients } from './recipients.js';
+import { isRtl } from './dir.js';
 
 const html = document.documentElement;
 const label = (n) => (window.rcmail?.get_label ? rcmail.get_label(n) : n);
@@ -156,6 +157,10 @@ export const compose = {
         (c.content_style || '') +
         ' body{font-family:Roboto Flex,Roboto,system-ui,sans-serif;font-size:14px;line-height:1.5;margin:8px 0}';
       if (html.classList.contains('dark-mode')) c.skin = 'oxide-dark';
+      // right-to-left UI: the editor and its toolbar mirror, new text starts right-to-left; the
+      // core directionality plugin's buttons switch a paragraph either way
+      if (isRtl()) c.directionality = 'rtl';
+      c.toolbar += ' | ltr rtl';
       const gmToxIcons = {
         undo: '<svg width="20" height="20" viewBox="0 0 960 960"><path d="M288 768V696H576Q626 696 661 661Q696 626 696 576Q696 526 661 491Q626 456 576 456H330L423 549L372 600L192 420L372 240L423 291L330 384H576Q656 384 712 440Q768 496 768 576Q768 656 712 712Q656 768 576 768Z"/></svg>',
         redo: '<svg width="20" height="20" viewBox="0 0 960 960"><path d="M384 768Q304 768 248 712Q192 656 192 576Q192 496 248 440Q304 384 384 384H630L537 291L588 240L768 420L588 600L537 549L630 456H384Q334 456 299 491Q264 526 264 576Q264 626 299 661Q334 696 384 696H672V768Z"/></svg>',
