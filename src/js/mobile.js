@@ -23,7 +23,8 @@ function composeButton(rc, list) {
   btn.setAttribute('role', 'button');
   const text = label('compose', 'Compose');
   btn.setAttribute('aria-label', text);
-  btn.innerHTML = '<i class="ico ico-compose" aria-hidden="true"></i><span class="gm-fab-label"></span>';
+  btn.innerHTML =
+    '<i class="ico ico-compose" aria-hidden="true"></i><span class="gm-fab-label"></span>';
   btn.querySelector('.gm-fab-label').textContent = text;
   btn.addEventListener('click', (e) => {
     e.preventDefault();
@@ -50,7 +51,10 @@ function composeButton(rc, list) {
 function avatarSelection() {
   const table = document.getElementById('messagelist');
   if (!table) return;
-  const onAvatar = (e) => html.classList.contains('touch') && small() && e.target.closest?.('td.subject > .gm-avatar-initial');
+  const onAvatar = (e) =>
+    html.classList.contains('touch') &&
+    small() &&
+    e.target.closest?.('td.subject > .gm-avatar-initial');
   // stop core's row handlers (list.js listens on the row) before they see the touch
   for (const type of ['mousedown', 'touchstart', 'touchend', 'pointerdown']) {
     table.addEventListener(type, (e) => onAvatar(e) && e.stopPropagation(), true);

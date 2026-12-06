@@ -63,7 +63,11 @@
       position: relative;
     }
 
-    html.touch table.messagelist:not(.records-table) tr.selected td.subject > .gm-avatar-initial::after {
+    html.touch
+      table.messagelist:not(.records-table)
+      tr.selected
+      td.subject
+      > .gm-avatar-initial::after {
       content: var(--ico-check);
       position: absolute;
       inset: 0;
