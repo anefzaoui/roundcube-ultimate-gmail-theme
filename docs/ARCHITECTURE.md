@@ -135,7 +135,8 @@ other languages fall back to English). Placeholders come from the field's own lo
 
 `tests/sweep.mjs` captures ~44 states × {light,dark} × {1440,390} with JS/HTTP errors into
 `summary.json`; `tests/frame-dump.mjs` dumps framed pages and lists native form controls still
-visible. `tools/check-core-contracts.sh` + `tools/check-icons.mjs` run in CI.
+visible. `tools/check-core-contracts.sh` (against Roundcube 1.7.7: every core function the skin wraps or
+calls by name, the markup it styles, `gui_objects`) + `tools/check-icons.mjs` run in CI.
 On shared hosts, use the resource-capped `tools/sweep-slice.sh` or its queue.
 All browser probes require explicit `RC_URL` and `RC_TEST_ACCOUNTS_FILE` settings; see
 [verification setup](../tests/README.md). Local diagnostics and credentials are excluded from releases.

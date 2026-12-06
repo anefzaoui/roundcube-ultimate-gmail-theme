@@ -329,9 +329,16 @@ export const mailUI = {
       return undefined;
     });
     if (['show', 'preview', 'print'].includes(rc.env.action)) decorateMessageHeader();
-    rc.addEventListener('set_unread_count', () => {
-      for (const uid of Object.keys(rc.message_list?.rows || {})) syncReadAction(uid);
-    });
+    // Core has no event for a row's read state: set_message() is where every path ends (the
+    // hover action, the toolbar's Mark menu, opening a message, server updates).
+    const coreSetMessage = rc.set_message;
+    if (typeof coreSetMessage === 'function') {
+      rc.set_message = function (uid, flag, status) {
+        const result = coreSetMessage.call(this, uid, flag, status);
+        syncReadAction(uid);
+        return result;
+      };
+    }
 
     // back buttons / panel switching on phones and full-page message view (action=show)
     document.addEventListener('click', (e) => {
