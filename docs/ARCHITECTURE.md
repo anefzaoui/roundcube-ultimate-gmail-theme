@@ -88,6 +88,12 @@ Avatars are direct grid children; their initials use explicit grid centering. Ph
 selection preserves the list and exposes a bottom bulk-action toolbar.
 `listing.css` (generic lists) is scoped with `.listing:not(.messagelist)`; `list.css` owns the mail list.
 
+Reading pane (`reading-actions.js`, `message.html`): Reply / Reply all / Forward buttons under the
+message, as in Gmail (not in Drafts). In the preview frame they run the command in the parent
+window, which owns the list selection and decides how compose opens; a full-page message runs it
+itself. Attachments move under the body as cards (file-type glyph, name, size); the whole card
+keeps core's `load-attachment` link and a corner button runs `download-attachment`.
+
 ## Skin-side plugin assets
 
 Roundcube resolves plugin templates, scripts and stylesheets from `skins/gmail/plugins/<plugin>/`
