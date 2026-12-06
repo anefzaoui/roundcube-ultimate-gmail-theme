@@ -432,5 +432,11 @@
     .button.icon.task-menu-button {
       display: inline-flex;
     }
+
+    /* a compose window of its own (the user's "new window" setting) has no folder drawer to
+       open; its back arrow closes it (UI.compose.discard) */
+    body.extwin .button.icon.task-menu-button {
+      display: none;
+    }
   }
 }

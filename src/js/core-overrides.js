@@ -59,6 +59,8 @@ export function installCoreOverrides() {
 
   // 1b) Quick compose: core routes compose to open_window() when env.compose_extwin is set. On
   //     desktop we host it in an in-page floating window instead of a browser popup.
+  //     The user's own "compose in a new window" setting, read before the skin forces it on below.
+  const userComposeExtwin = !!rcmail.env.compose_extwin;
   const coreOpenWindow = rcmail.open_window;
   rcmail.open_window = function (url, small, toolbar) {
     const isCompose = /[?&]_action=compose(&|$)/.test(url || '');
@@ -72,6 +74,11 @@ export function installCoreOverrides() {
       return window.parent.rcmail.open_window(url, small, toolbar);
     }
     const smallScreen = layout.mode === 'phone' || layout.mode === 'small';
+    // Phones and tablets have no floating window: compose opens in this tab, as in Elastic,
+    // unless the user asked for new windows. (A browser tab opened here had no way back.)
+    if (isCompose && smallScreen && !userComposeExtwin && !this.env.extwin) {
+      return this.redirect(url);
+    }
     if (
       isCompose &&
       !this.env.extwin &&
