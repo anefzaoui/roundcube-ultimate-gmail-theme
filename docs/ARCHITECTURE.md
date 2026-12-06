@@ -34,7 +34,9 @@ Core overrides (`core-overrides.js`):
 - `rcmail.show_menu/hide_menu` → `popup.js`; menus without a DOM node fire `menu-open` so listeners
   can build dialogs (`messagelistmenu` → `mail.js openListOptions`).
 - `rcmail.open_window` for compose on desktop → `compose-window.js` (in-page popup with iframe,
-  `_extwin=1`, `html.gm-in-popup` inside).
+  `_extwin=1`, `html.gm-in-popup` inside). On phones and tablets (≤1024px) compose opens in the
+  same tab (`rcmail.redirect`), unless the user's own "compose in a new window" setting is on;
+  such a window hides the drawer button and its back arrow closes it.
 - `check_compose_input`, `window.confirm/alert`, `onbeforeunload` → async modals.
 
 Modal results settle before teardown/cancel callbacks. Empty initial compose hashes are valid:
