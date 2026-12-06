@@ -149,7 +149,8 @@ and core delete-photo command with localized Add/Replace/Delete controls.
 Labels the skin's scripts read with `rcmail.get_label()` must be exported to the page:
 `includes/layout.html` adds them with `<roundcube:add_label>` (core's `get_label()` returns the bare
 name when a label is missing, so `label('x') || 'Fallback'` never falls back). Strings Roundcube
-does not ship (compose window Minimize/Full screen, date picker Hour/Minute/Clear) live in
+does not ship (compose window Minimize/Full screen, date picker Hour/Minute/Clear, the empty
+reading/detail pane texts that `watermark.html` reads from its parent window) live in
 `skin/localization/<lang>.inc` (`"localization": true` in `meta.json`; en_US is loaded first, so
 other languages fall back to English). Placeholders come from the field's own localized `<label>`.
 
