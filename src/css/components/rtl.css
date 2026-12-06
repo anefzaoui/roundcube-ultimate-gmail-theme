@@ -4,6 +4,13 @@
    direction-dependent glyphs, transforms and shadows. Icons that simply flip (reply, send, …)
    are in generated/rtl-icons.css (tools/build-rtl.mjs). */
 @layer components {
+  /* safety net: anything a plugin parks far off-screen (left: -9999px is a common idiom) must
+     not become a scrollable overflow, which in RTL scrolls the whole page out of view */
+  html[dir='rtl'],
+  html[dir='rtl'] body {
+    overflow-x: clip;
+  }
+
   /* glyph pairs: the opposite glyph instead of a flipped one (code points from icons.txt) */
   html[dir='rtl'] {
     --ico-chevron-left: '\e5cc';

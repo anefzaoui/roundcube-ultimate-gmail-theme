@@ -151,13 +151,15 @@ export function recipientInput(orig) {
     if (!window.getSelection()?.toString().length && !e.target.closest('a')) input.focus();
   });
 
-  // hide the original; proxy focus; re-parse when core sets its value
+  // hide the original (clipped in place: an off-screen offset scrolls right-to-left pages);
+  // proxy focus; re-parse when core sets its value
   Object.assign(orig.style, {
     position: 'absolute',
     opacity: '0',
-    left: '-5000px',
     width: '10px',
     height: '10px',
+    clipPath: 'inset(50%)',
+    pointerEvents: 'none',
   });
   orig.tabIndex = -1;
   orig.setAttribute('aria-hidden', 'true');
