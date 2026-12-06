@@ -22,6 +22,10 @@ Every component file wraps its rules in `@layer components`. Consequences:
   a light card with the light tokens (`message-colors.css`); the compose editor does the same when it
   holds such content (`compose.js` + `embed.css`). Mail without colours of its own follows dark mode.
   `layout.html` sets the class before first paint from the `colorMode` cookie (`dark|light|auto`).
+- Fonts: Roboto Flex (variable weight, latin + latin-ext) is self-hosted; `tools/build-fonts.mjs`
+  copies it from `@fontsource-variable/roboto-flex` and writes `generated/fonts.css` (imported by
+  `styles.css` and `embed.css`, so the editor and message frames use it too). The script fails the
+  build if the package stops yielding both faces. No Google font is named in the stack.
 - Breakpoints: phone ≤480, small 481–1024 (one panel at a time, nav becomes a drawer), normal
   1025–1200, large >1200. CSS and layout classes share the 1024px drawer boundary.
   Message rows respond to the actual list pane: ≤620px uses two lines and 40px avatars;
