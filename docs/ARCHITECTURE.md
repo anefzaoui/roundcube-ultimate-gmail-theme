@@ -88,6 +88,11 @@ Elastic ABI kept in `shim.js` so plugin JS keeps working: `UI.show_popup`, `togg
 `switch_nav_list`, `smart_field_init/reset` (`smart-field.js` builds the `<id>_list` multi-input
 managesieve expects), `form_errors`, `recipient_selector`, `about_dialog`, …
 
+Search chips (`search-chips.js`): while a search or filter is active, a row of chips under the list
+header sets core's own search objects (`gui_objects.search_filter`: Unread, Flagged, With
+attachment; `search_interval`: the date menu) and calls `filter_mailbox()`, so query, scope and
+paging stay core's. Chip texts are core's option labels; "Any time" is a skin string.
+
 Message list: Roundcube renders a `<table>`; `mail.js` decorates each row on `insertrow`
 (letter avatar, star before sender, hover actions) and CSS lays the subject cell out with grid.
 Avatars are direct grid children; their initials use explicit grid centering. Phone checkbox

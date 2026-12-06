@@ -15,6 +15,7 @@ $labels['gm_conversationview_hint'] = 'تجميع رسائل المحادثة ا
 $labels['minimize'] = 'تصغير';
 $labels['fullscreen'] = 'ملء الشاشة';
 $labels['errorloadingheaders'] = 'تعذّر تحميل الترويسات';
+$labels['gm_anytime'] = 'أي وقت';
 $labels['hours'] = 'الساعة';
 $labels['minutes'] = 'الدقيقة';
 $labels['clear'] = 'مسح';

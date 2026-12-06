@@ -15,6 +15,7 @@ import { mailUI } from './mail.js';
 import { readingActions } from './reading-actions.js';
 import { compose } from './compose.js';
 import { search } from './search.js';
+import { searchChips } from './search-chips.js';
 import { contactsUI } from './contacts.js';
 import { lists } from './lists.js';
 import { loading } from './loading.js';
@@ -45,6 +46,7 @@ const boot = () => {
   readingActions.init();
   compose.init();
   search.init();
+  searchChips.init();
   contactsUI.init();
   lists.init();
   loading.init();
