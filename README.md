@@ -33,6 +33,7 @@ By **[Ahmed Nefzaoui](https://github.com/anefzaoui)** · `roundcube-ultimate-gma
 - 👥 **Recipient chips and contact picker** — autocomplete and explicit To, Cc and Bcc selection.
 - 🎨 **Rich-text composition** — formatting controls, link and image dialogs, signatures and spellcheck language selection.
 - 🗂️ **Folder and message menus** — consistent Copy/Move submenus, bulk actions and search controls.
+- 🔎 **Search chips** — after a search, one tap narrows the results to unread, flagged or with attachment, or to a date range.
 - 📇 **Contacts** — letter avatars, contact forms, photo upload/removal and address-book navigation.
 - 🧩 **Plugin styling** — integrations for labels, snoozing, scheduled sending, filters and more when their plugins are installed.
 - 🪄 **Optional AI tools** — compose assistance and message summaries through the separate `gm_core` companion plugin.
