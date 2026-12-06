@@ -10,6 +10,7 @@
 @import './dialog.css';
 @import './toast.css';
 @import './list.css';
+@import './mobile.css';
 @import './listing.css';
 @import './content.css';
 @import './message-colors.css';
@@ -22,4 +23,3 @@
 @import './datetime.css';
 @import './tooltip.css';
 @import './ai.css';
-@import './mobile.css';
