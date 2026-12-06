@@ -31,6 +31,7 @@ By **[Ahmed Nefzaoui](https://github.com/anefzaoui)** · `roundcube-ultimate-gma
 - ✍️ **Floating compose window** — minimize, expand and keep your inbox in view while writing.
 - 💾 **Draft-aware closing** — save, discard or keep editing; a failed save leaves your message open.
 - 👥 **Recipient chips and contact picker** — autocomplete and explicit To, Cc and Bcc selection.
+- 👆 **Phone-first touches** — an extended Compose button on the list, and tap a sender's avatar to select messages.
 - 🎨 **Rich-text composition** — formatting controls, link and image dialogs, signatures and spellcheck language selection.
 - 🗂️ **Folder and message menus** — consistent Copy/Move submenus, bulk actions and search controls.
 - 📇 **Contacts** — letter avatars, contact forms, photo upload/removal and address-book navigation.
