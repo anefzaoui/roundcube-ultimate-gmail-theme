@@ -87,6 +87,20 @@
     border-spacing: 0;
   }
 
+  /* HTML mail is not ours: give its headings, paragraphs and lists back the browser's defaults
+     the reset above removed (the mail's own styles, unlayered or inline, still win). Tables stay
+     as they were (layout tables in mail expect collapsed borders). */
+  .message-htmlpart :is(h1, h2, h3, h4, p, ul, ol, fieldset, legend) {
+    margin: revert;
+    padding: revert;
+    font-weight: revert;
+    font-size: revert;
+  }
+
+  .message-htmlpart :is(ul, ol) {
+    list-style: revert;
+  }
+
   iframe {
     border: 0;
   }
