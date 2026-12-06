@@ -132,12 +132,12 @@ function build() {
     body.append(
       radioGroup(
         'gm-qs-theme',
-      t('gm_theme', 'Theme'),
-      [
-        { value: 'auto', label: t('gm_theme_system', 'System default') },
-        { value: 'light', label: t('lightmode', 'Light mode') },
-        { value: 'dark', label: t('darkmode', 'Dark mode') },
-      ],
+        t('gm_theme', 'Theme'),
+        [
+          { value: 'auto', label: t('gm_theme_system', 'System default') },
+          { value: 'light', label: t('lightmode', 'Light mode') },
+          { value: 'dark', label: t('darkmode', 'Dark mode') },
+        ],
         theme.mode,
         (mode) => theme.set(mode)
       )
@@ -193,7 +193,8 @@ export const quickSettings = {
   open() {
     if (!panel) build();
     // reflect changes made elsewhere (theme cookie, list options dialog)
-    for (const r of panel.querySelectorAll('input[name="gm-qs-theme"]')) r.checked = r.value === theme.mode;
+    for (const r of panel.querySelectorAll('input[name="gm-qs-theme"]'))
+      r.checked = r.value === theme.mode;
     for (const r of panel.querySelectorAll('input[name="gm-qs-density"]')) {
       r.checked = r.value === readDensity();
     }
