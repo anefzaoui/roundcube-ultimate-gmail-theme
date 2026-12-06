@@ -104,8 +104,9 @@
   }
 
   /* phones: the recipient chips get the whole line and the contact/Cc/Bcc buttons sit on their
-     own line at the end, so long labels (Arabic, German) can't squeeze the chips to nothing */
-  @media (width <= 600px) {
+     own line at the end, so long labels (Arabic, German) can't squeeze the chips to nothing.
+     480px, not more: the desktop compose window's frame is 600px wide */
+  @media (width <= 480px) {
     .gm-hfield:has(> .recipient-input) {
       flex-wrap: wrap;
       justify-content: flex-end;
