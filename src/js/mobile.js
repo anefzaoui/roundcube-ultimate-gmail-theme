@@ -45,6 +45,7 @@ function composeButton(rc, list) {
     },
     { passive: true }
   );
+  return btn;
 }
 
 // tapping the avatar selects the row instead of opening the message
@@ -78,7 +79,9 @@ export const mobile = {
     if (!rc || rc.env.task !== 'mail' || rc.env.action) return;
     const list = document.getElementById('layout-list');
     if (!list) return;
-    if (rc.commands?.compose !== undefined) composeButton(rc, list);
+    // the skin boots before rcmail.init() enables commands: create the button now, sync it after
+    const btn = composeButton(rc, list);
+    rc.addEventListener('init', () => btn.classList.toggle('disabled', !rc.commands?.compose));
     avatarSelection();
   },
 };
