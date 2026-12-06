@@ -22,6 +22,9 @@ See the [UI audit](UI-AUDIT-2026-09-11.md) for coverage and recorded verificatio
 - The compose formatting button now switches a new plain-text message to the HTML editor;
   it used to do nothing until the message was already in HTML (#6). Switching back to plain
   text asks for confirmation in the skin's dialog instead of being cancelled silently.
+- Roboto Flex, the skin's UI font, was never loaded: the font build kept no `@font-face`
+  (the font package had renamed its blocks), so every page fell back to the system font. The
+  build now fails when the faces are missing, and the editor and message frames load the font too.
 
 ## Open UI checks
 

@@ -1,6 +1,7 @@
 // Copy the self-hosted UI font (Roboto Flex, variable weight, latin + latin-ext) into skin/fonts
-// and emit the matching @font-face rules. Google Sans is proprietary and is only used via local()
-// when the viewer has it installed (see src/css/tokens.css).
+// and emit the matching @font-face rules (src/css/generated/fonts.css, imported by styles.css and
+// embed.css). Fails when the package's stylesheet no longer yields both faces, so a layout change
+// in @fontsource can't silently drop the font again.
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 
 const SRC = 'node_modules/@fontsource-variable/roboto-flex';
@@ -13,8 +14,18 @@ const files = ['roboto-flex-latin-wght-normal.woff2', 'roboto-flex-latin-ext-wgh
 for (const f of files) copyFileSync(`${SRC}/files/${f}`, `${OUT_FONTS}/${f}`);
 
 // fontsource's wght.css carries the correct unicode-range per subset; keep only the two we ship.
+// Each block starts with a comment naming its file: "/* roboto-flex-latin-ext-wght-normal */".
 const css = readFileSync(`${SRC}/wght.css`, 'utf8');
-const blocks = css.split('/*').filter((b) => /latin(-ext)?\s*\*\//.test(b.slice(0, 20)));
+const blocks = css
+  .split('/*')
+  .filter((b) => /^\s*roboto-flex-latin(-ext)?-wght-normal\s*\*\//.test(b));
+if (blocks.length !== files.length || blocks.some((b) => !b.includes('@font-face'))) {
+  const found = blocks.length;
+  console.error(
+    `fonts: expected ${files.length} @font-face blocks in ${SRC}/wght.css, got ${found}`
+  );
+  process.exit(1);
+}
 const out = blocks
   .map((b) => '/*' + b)
   .join('\n')
