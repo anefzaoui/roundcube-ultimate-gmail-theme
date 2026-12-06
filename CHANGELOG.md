@@ -40,6 +40,8 @@ Roundcube 1.7.7 review.
 ### Fixed
 
 - Roboto Flex, the UI font, loads again; pages had fallen back to the system font (#22).
+- Empty reading and detail panes ("No message selected") show their text in the user's language
+  and direction (#28).
 - Dark mode: HTML mail with its own colours is shown as designed, on a light card (#18).
 - HTML mail keeps its paragraphs, headings and lists (#19).
 - Plain-text mail no longer shows every line break twice (#9).
@@ -54,6 +56,6 @@ Roundcube 1.7.7 review.
 
 ## 0.1.0
 
-First release (not tagged on GitHub): a Gmail-inspired skin for Roundcube 1.7 built on Elastic, with light and dark
-mode, a responsive three-pane mail view, floating compose, recipient chips and restyled
+First release (not tagged on GitHub): a Gmail-inspired skin for Roundcube 1.7 built on Elastic,
+with light and dark mode, a responsive three-pane mail view, floating compose, recipient chips and restyled
 contacts and settings.
