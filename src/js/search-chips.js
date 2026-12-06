@@ -28,8 +28,11 @@ export const searchChips = {
     const rc = window.rcmail;
     const header = document.getElementById('messagelist-header');
     if (!rc || rc.env.task !== 'mail' || !header) return;
-    const filter = () => rc.gui_objects?.search_filter || document.getElementById('searchfilter');
-    const interval = () => rc.gui_objects?.search_interval || document.getElementById('s_interval');
+    // core keeps gui objects as element ids until rcmail.init() resolves them (the skin boots first)
+    const resolve = (o, id) =>
+      (typeof o === 'string' ? document.getElementById(o) : o) || document.getElementById(id);
+    const filter = () => resolve(rc.gui_objects?.search_filter, 'searchfilter');
+    const interval = () => resolve(rc.gui_objects?.search_interval, 's_interval');
     if (!filter()) return;
 
     const bar = document.createElement('div');
