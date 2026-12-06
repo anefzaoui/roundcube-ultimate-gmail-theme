@@ -105,8 +105,9 @@ identifiers preserves template, asset and plugin integration paths.
 
 ## Getting started
 
-1. **Choose your layout.** Settings → Preferences → Mailbox View offers widescreen, desktop preview
-   and list layouts. Narrow screens switch to a single main panel with a folder drawer.
+1. **Find your way around.** Folders on the left, the message list in the middle and the reading
+   pane on the right (Roundcube's widescreen layout, the only one the theme draws). Drag the
+   divider to resize the panes; narrow screens switch to a single main panel with a folder drawer.
 2. **Set your appearance.** The header's appearance button cycles through system, light and dark mode.
 3. **Make room for your mail.** Collapse the sidebar on desktop, or use the menu button to open folders on mobile.
 4. **Write a message.** Use Compose, add recipients as chips, and open Cc/Bcc when needed. The floating

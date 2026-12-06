@@ -111,7 +111,10 @@ No service worker: Roundcube pages are session-bound and must not be cached offl
 ## Templates
 
 `meta.json` `extends: elastic` only affects template resolution for plugins that ship
-`skins/elastic/templates/*.html`. Our own templates: `includes/{layout,header,menu,footer}`,
+`skins/elastic/templates/*.html`. `supported_layouts` is `["widescreen"]`, like Elastic: the mail
+templates and `list.css` draw the three-pane widescreen list only (core's `desktop` and `list`
+layouts send other list columns), and with one entry Roundcube hides the layout setting and
+moves users who had picked another layout back to widescreen. Our own templates: `includes/{layout,header,menu,footer}`,
 `mail`, `compose`, `addressbook`, `login`, `message`. Remaining files are Elastic copies restyled by CSS.
 Roundcube's opening `<roundcube:form>` must close with HTML `</form>` (there is no closing custom
 tag). Contact edit keeps its photo upload form separate; `contacts.js` proxies the real file input
