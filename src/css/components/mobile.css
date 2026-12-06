@@ -1,0 +1,77 @@
+/* Phones and tablets (mobile.js): the extended Compose button and avatar selection, like the
+   Gmail app. Logical properties: the button sits in the bottom end corner (left in RTL). */
+@layer components {
+  .gm-fab.gm-fab-compose {
+    inset-inline-end: 16px;
+    inset-block-end: 16px;
+    width: auto;
+    min-width: 56px;
+    padding-inline: 16px 20px;
+    gap: 12px;
+    border-radius: var(--radius-lg);
+    background: var(--color-secondary-container);
+    color: var(--color-on-secondary-container);
+    font: 500 var(--text-base) / 20px var(--font-sans);
+    letter-spacing: 0.1px;
+    box-shadow: var(--shadow-fab-hover);
+    transition:
+      padding 200ms var(--ease-emphasized),
+      gap 200ms var(--ease-emphasized),
+      opacity 150ms var(--ease-standard);
+  }
+
+  .gm-fab-compose .gm-fab-label {
+    max-width: 12em;
+    overflow: hidden;
+    white-space: nowrap;
+    transition: max-width 200ms var(--ease-emphasized);
+  }
+
+  .gm-fab-compose.gm-fab-shrunk {
+    padding-inline: 16px;
+    gap: 0;
+  }
+
+  .gm-fab-compose.gm-fab-shrunk .gm-fab-label {
+    max-width: 0;
+  }
+
+  /* hidden while rows are selected: the bulk toolbar takes the bottom edge */
+  #layout-list.gm-has-selection > .gm-fab-compose {
+    display: none;
+  }
+
+  @media (width <= 1024px) {
+    /* the list scrolls under the button: keep the last row reachable */
+    #layout-list:has(> .gm-fab-compose) #messagelist-content {
+      padding-block-end: 88px;
+    }
+
+    /* touch: the avatar is the selection control, so the checkbox column goes */
+    html.touch table.messagelist:not(.records-table) td.selection {
+      display: none;
+    }
+
+    html.touch table.messagelist:not(.records-table) td.subject > .gm-avatar-initial {
+      cursor: pointer;
+      transition: background-color 150ms var(--ease-standard);
+    }
+
+    html.touch table.messagelist:not(.records-table) tr.selected td.subject > .gm-avatar-initial {
+      background: var(--color-primary) !important;
+      color: transparent;
+      position: relative;
+    }
+
+    html.touch table.messagelist:not(.records-table) tr.selected td.subject > .gm-avatar-initial::after {
+      content: var(--ico-check);
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-icons);
+      font-size: 22px;
+      color: var(--color-on-primary);
+    }
+  }
+}
