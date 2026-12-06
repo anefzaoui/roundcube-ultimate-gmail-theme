@@ -135,6 +135,13 @@
     font-size: 20px;
   }
 
+  /* below 768px the message body drops its 56px avatar indent (content.css): so does the bar */
+  @media (width <= 768px) {
+    .gm-reply-actions {
+      padding-inline-start: 0;
+    }
+  }
+
   /* phones (the preview frame is narrower than 768px on desktop too, so this keys on 480px) */
   @media (width <= 480px) {
     .gm-reply-actions {
