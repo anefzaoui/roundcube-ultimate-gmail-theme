@@ -87,8 +87,9 @@
     border-spacing: 0;
   }
 
-  /* HTML mail is not ours: give its headings, paragraphs, lists and tables back the browser's
-     defaults the reset above removed (the mail's own styles, unlayered or inline, still win) */
+  /* HTML mail is not ours: give its headings, paragraphs and lists back the browser's defaults
+     the reset above removed (the mail's own styles, unlayered or inline, still win). Tables stay
+     as they were: \`revert\` would also drop their cellspacing/cellpadding attributes. */
   .message-htmlpart :is(h1, h2, h3, h4, p, ul, ol, fieldset, legend) {
     margin: revert;
     padding: revert;
@@ -98,11 +99,6 @@
 
   .message-htmlpart :is(ul, ol) {
     list-style: revert;
-  }
-
-  .message-htmlpart table {
-    border-collapse: revert;
-    border-spacing: revert;
   }
 
   iframe {
