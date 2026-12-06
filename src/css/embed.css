@@ -17,6 +17,18 @@ html.dark-mode body {
   background: var(--color-surface);
 }
 
+/* dark mode, editor holding HTML with its own colours (a quoted newsletter or form, compose.js):
+   the editing surface becomes a light card, like the reading pane (message-colors.css) */
+html.dark-mode.gm-own-colors {
+  --color-surface: #ffffff;
+  --color-on-surface: #1f1f1f;
+  --color-on-surface-variant: #444746;
+  --color-outline-variant: #c4c7c5;
+  --color-link: #0b57d0;
+
+  color-scheme: light;
+}
+
 body {
   padding: 8px;
 }

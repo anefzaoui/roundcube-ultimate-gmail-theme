@@ -1,5 +1,6 @@
 // Compose page glue: Cc/Bcc rows, discard, formatting toolbar toggle, TinyMCE configuration
 // (Gmail-like toolbar at the bottom of the editor, our embed.css inside the editable area).
+import { hasOwnColours } from './message-colors.js';
 import { modal } from './modal.js';
 import { recipients } from './recipients.js';
 
@@ -211,6 +212,12 @@ export const compose = {
             ed.ui.registry.addIcon(k, svg);
           }
         }
+        // a reply quoting HTML mail with its own colours: in dark mode the editing surface turns
+        // into the same light card as the reading pane (embed.css), so the quote stays readable
+        ed.on?.('init SetContent', () => {
+          const doc = ed.getDoc?.();
+          if (doc?.body) doc.documentElement.classList.toggle('gm-own-colors', hasOwnColours(doc.body));
+        });
         if (typeof prevSetup === 'function') prevSetup(ed);
       };
     });
