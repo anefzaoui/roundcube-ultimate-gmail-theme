@@ -14,8 +14,17 @@
     background: var(--color-surface);
     color: var(--color-on-surface);
     border-radius: var(--radius-lg);
-    padding: 16px;
     overflow-x: auto;
+  }
+
+  /* the padding goes on core's body wrapper, so a mail that colours its <body> (bgcolor, which
+     core moves onto div.rcmBody) fills the whole card instead of sitting in a white frame */
+  html.dark-mode #messagebody div.message-htmlpart.gm-own-colors > .rcmBody {
+    padding: 16px;
+  }
+
+  html.dark-mode #messagebody div.message-htmlpart.gm-own-colors:not(:has(> .rcmBody)) {
+    padding: 16px;
   }
 
   html.dark-mode #messagebody div.message-htmlpart.gm-own-colors a:not([style*='color' i]) {
