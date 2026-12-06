@@ -64,45 +64,73 @@
             try {
                 const task = parent.rcmail?.env?.task;
                 const action = parent.rcmail?.env?.action;
+                // texts come from the skin's localization (labels exported by layout.html), so the
+                // empty pane speaks the user's language; English stays as the fallback
+                const t = (name, fallback) => {
+                    const v = parent.rcmail?.get_label?.(name);
+                    return v && v !== name ? v : fallback;
+                };
+                const state = (key, icon, title, text) => [
+                    icon,
+                    t('gm_wm_' + key, title),
+                    t('gm_wm_' + key + '_text', text),
+                ];
                 const states = {
-                    addressbook: [
+                    mail: state(
+                        'mail',
+                        'ico-mail',
+                        'No message selected',
+                        'Select a message to read it here.'
+                    ),
+                    addressbook: state(
+                        'contact',
                         'ico-contacts',
                         'No contact selected',
-                        'Select a contact to see their details.',
-                    ],
-                    settings: [
+                        'Select a contact to see their details.'
+                    ),
+                    settings: state(
+                        'settings',
                         'ico-settings',
                         'Your preferences',
-                        'Choose a section to customize your webmail.',
-                    ],
+                        'Choose a section to customize your webmail.'
+                    ),
                 };
                 const settingsStates = {
-                    folders: [
+                    folders: state(
+                        'folders',
                         'ico-folder',
                         'Your folders',
-                        'Select a folder to manage its settings.',
-                    ],
-                    identities: [
+                        'Select a folder to manage its settings.'
+                    ),
+                    identities: state(
+                        'identities',
                         'ico-person',
                         'Your identities',
-                        'Select an identity to edit its details and signature.',
-                    ],
-                    responses: [
+                        'Select an identity to edit its details and signature.'
+                    ),
+                    responses: state(
+                        'responses',
                         'ico-description',
                         'Saved responses',
-                        'Create a response or select one to edit.',
-                    ],
-                    'plugin.managesieve': [
+                        'Create a response or select one to edit.'
+                    ),
+                    'plugin.managesieve': state(
+                        'filters',
                         'ico-filter-list',
                         'Mail filters',
-                        'Select a filter to edit its rules and actions.',
-                    ],
-                    'plugin.carddav': [
+                        'Select a filter to edit its rules and actions.'
+                    ),
+                    'plugin.carddav': state(
+                        'carddav',
                         'ico-contacts',
                         'Connected address books',
-                        'Add an account or select an address book to manage it.',
-                    ],
+                        'Add an account or select an address book to manage it.'
+                    ),
                 };
+                // same language and reading direction as the page around the frame
+                const root = parent.document.documentElement;
+                if (root.lang) document.documentElement.lang = root.lang;
+                if (root.dir) document.documentElement.dir = root.dir;
                 if (task === 'settings' && settingsStates[action])
                     states.settings = settingsStates[action];
                 if (states[task]) {
