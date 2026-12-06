@@ -326,11 +326,11 @@ function buildSummary() {
 function decorateMessageHeader() {
   replaceAuthresIcons();
   buildSummary();
-  // each text part and the subject take the direction of their own text, like Gmail: an Arabic
-  // message reads right-to-left in an English UI and an English one left-to-right in Arabic.
-  // HTML parts keep whatever direction the sender set.
+  // each part and the subject take the direction of their own text, like Gmail: an Arabic message
+  // reads right-to-left in an English UI and an English one left-to-right in Arabic. Elements
+  // inside an HTML part that carry the sender's own dir keep it (an inner dir always wins).
   for (const el of document.querySelectorAll(
-    '#message-header h2.subject, #messagebody div.message-part > div.pre, #messagebody div.message-part > pre'
+    '#message-header h2.subject, #messagebody div.message-part > div.pre, #messagebody div.message-part > pre, #messagebody div.message-htmlpart'
   )) {
     if (!el.hasAttribute('dir')) el.setAttribute('dir', 'auto');
   }

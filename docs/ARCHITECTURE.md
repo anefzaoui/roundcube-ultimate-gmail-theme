@@ -193,9 +193,9 @@ Sindhi, Uyghur, Urdu or Yiddish (`session:language`), on every page and frame, b
   date grid's arrow keys follow it), the list/preview divider drags the other way, compose windows
   dock bottom-left (`inset-inline-end`). Core's thread indent (`padding-left` inline) becomes
   `padding-inline-start` (`mail.js`).
-- Mail content: list subjects and names, the reading-pane subject and plain-text parts get
-  `dir="auto"`, so each reads in its own direction whatever the UI language; HTML parts keep the
-  sender's `dir`. TinyMCE starts right-to-left in an RTL UI and offers the directionality
+- Mail content: list subjects and names, the reading-pane subject and every text and HTML part
+  get `dir="auto"`, so each reads in its own direction whatever the UI language; elements inside
+  an HTML part that carry the sender's own `dir` keep it. TinyMCE starts right-to-left in an RTL UI and offers the directionality
   plugin's LTR/RTL buttons.
 - Skin strings ship in Arabic (`ar`, `ar_SA`), Hebrew (`he_IL`) and Persian (`fa_IR`).
 
