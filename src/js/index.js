@@ -23,6 +23,7 @@ import { fab } from './fab.js';
 import { ai } from './ai.js';
 import { apps } from './apps.js';
 import { avatarImages } from './avatar-images.js';
+import { messageColours } from './message-colors.js';
 
 window.UI = buildUI();
 
@@ -49,6 +50,7 @@ const boot = () => {
   ai.init();
   apps.init();
   avatarImages.init();
+  messageColours.init();
 };
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
 else boot();
