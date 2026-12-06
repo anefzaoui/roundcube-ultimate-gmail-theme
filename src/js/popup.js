@@ -2,6 +2,8 @@
 // floating menu anchored to the trigger. Handles positioning, outside-click/Escape close, focus
 // return, keyboard navigation, nested menus, and Roundcube's menu-open/menu-close events so
 // core (`rcmail.show_menu`/`hide_menu`) and plugins keep working.
+import { isRtl } from './dir.js';
+
 const openMenus = [];
 
 function place(menu, anchor) {
@@ -13,16 +15,24 @@ function place(menu, anchor) {
   const parent = anchor.closest('.popupmenu.gm-open, .gm-menu.gm-open');
   if (parent && parent !== menu) {
     const pr = parent.getBoundingClientRect();
-    let left = pr.right + 8;
-    if (left + m.width > vw - 8) left = Math.max(8, pr.left - m.width - 8);
+    // beside the parent on its end side (right in LTR, left in RTL), else on the other side
+    const after = pr.right + 8;
+    const before = pr.left - m.width - 8;
+    let left;
+    if (isRtl()) left = before >= 8 ? before : Math.min(after, vw - m.width - 8);
+    else left = after + m.width <= vw - 8 ? after : Math.max(8, before);
     let top = r.top - 6;
     if (top + m.height > vh - 8) top = Math.max(8, vh - m.height - 8);
     menu.style.left = `${Math.round(left)}px`;
     menu.style.top = `${Math.round(top)}px`;
     return;
   }
-  const alignRight = menu.dataset.align === 'right' || r.left + m.width > vw - 8;
-  let left = alignRight ? r.right - m.width : r.left;
+  // data-align="right" means "end": the menu's end edge meets the trigger's end edge
+  const alignEnd = menu.dataset.align === 'right';
+  const rightEdge = isRtl() ? !alignEnd : alignEnd;
+  let left = rightEdge ? r.right - m.width : r.left;
+  if (!rightEdge && left + m.width > vw - 8) left = r.right - m.width;
+  if (rightEdge && left < 8) left = r.left;
   let top = r.bottom + 4;
   if (top + m.height > vh - 8) top = Math.max(8, r.top - m.height - 4);
   left = Math.max(8, Math.min(left, vw - m.width - 8));
@@ -64,7 +74,10 @@ export function open(id, anchor, event) {
   menu.setAttribute('role', menu.getAttribute('role') || 'menu');
   if (anchor) place(menu, anchor);
   else if (event) {
-    menu.style.left = `${event.clientX}px`;
+    // context menu: opens towards the reading direction from the pointer, kept on screen
+    const w = menu.getBoundingClientRect().width;
+    const x = isRtl() ? event.clientX - w : event.clientX;
+    menu.style.left = `${Math.max(8, Math.min(x, window.innerWidth - w - 8))}px`;
     menu.style.top = `${event.clientY}px`;
   }
   openMenus.push({ menu, anchor, returnFocus: document.activeElement });

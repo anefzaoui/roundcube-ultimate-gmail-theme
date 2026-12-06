@@ -6,14 +6,14 @@
     container: message-pane / inline-size;
   }
   #layout-list > .header {
-    padding-left: 12px;
+    padding-inline-start: 12px;
   }
 
   #layout-list .pagenav {
     display: flex;
     align-items: center;
     gap: 0;
-    margin-left: auto;
+    margin-inline-start: auto;
     font-size: var(--text-xs);
     color: var(--color-on-surface-variant);
     white-space: nowrap;
@@ -61,7 +61,7 @@
   #messagelist-header a.select-caret {
     width: 32px;
     height: 32px;
-    margin-left: -4px;
+    margin-inline-start: -4px;
     border-radius: 50%;
     display: inline-flex;
     align-items: center;
@@ -167,8 +167,8 @@
     align-self: stretch;
     width: 38px;
     min-height: 100%;
-    margin-left: -10px;
-    margin-right: 4px;
+    margin-inline-start: -10px;
+    margin-inline-end: 4px;
     padding: 0 10px;
     flex-shrink: 0;
     cursor: pointer;
@@ -183,7 +183,7 @@
   /* threads column (expand toggle) */
   table.messagelist:not(.records-table) td.threads {
     width: 20px;
-    margin-right: 8px;
+    margin-inline-end: 8px;
     flex-shrink: 0;
   }
 
@@ -217,7 +217,7 @@
       .attachment
     ):not(.gm-row-actions) {
     order: 4;
-    margin-right: 8px;
+    margin-inline-end: 8px;
   }
 
   /* order: star, sender, subject, size, date (span.flag/status first) */
@@ -225,7 +225,7 @@
     order: 2;
     flex: 0 0 clamp(120px, 26%, 200px);
     gap: 12px;
-    padding-right: 16px;
+    padding-inline-end: 16px;
   }
 
   table.messagelist:not(.records-table) td.subject > .subject {
@@ -246,7 +246,7 @@
     justify-content: flex-end;
     font-size: var(--text-xs);
     color: var(--color-meta);
-    text-align: right;
+    text-align: end;
   }
 
   table.messagelist:not(.records-table) tr.unread td.subject > .date {
@@ -275,7 +275,7 @@
     gap: 4px;
     width: auto;
     flex-shrink: 0;
-    margin-left: 8px;
+    margin-inline-start: 8px;
     order: 6;
   }
 
@@ -305,7 +305,7 @@
   /* star: span.flag inside the row, class flagged when set */
   table.messagelist:not(.records-table) span.flag {
     order: 1;
-    margin-right: 12px;
+    margin-inline-end: 12px;
     cursor: pointer;
   }
 
@@ -380,9 +380,9 @@
     align-items: center;
     gap: 4px;
     order: 7;
-    margin-left: 8px;
+    margin-inline-start: 8px;
     position: absolute;
-    right: 12px;
+    inset-inline-end: 12px;
     top: 4px;
     border-radius: var(--radius-pill);
   }
@@ -454,7 +454,7 @@
 
   table.messagelist:not(.records-table) td.subject > span.attachment {
     order: 4;
-    margin-right: 8px;
+    margin-inline-end: 8px;
   }
 
   table.messagelist:not(.records-table) td.subject > span.attachment:not(:has(span))::before,
@@ -471,7 +471,7 @@
     font-size: 14px;
     flex-shrink: 0;
     order: 2;
-    margin-right: 12px;
+    margin-inline-end: 12px;
     overflow: hidden;
   }
 
@@ -542,7 +542,7 @@
     table.messagelist:not(.records-table) td.subject > .subject {
       grid-area: subject;
       grid-column-end: -1;
-      padding-right: 32px;
+      padding-inline-end: 32px;
       font-weight: 400;
       color: var(--color-on-surface-variant);
     }
@@ -574,11 +574,12 @@
     table.messagelist:not(.records-table) td.subject > span.attachment {
       grid-area: flags;
       justify-self: end;
-      margin: 0 28px 0 0;
+      margin-block: 0;
+      margin-inline: 0 28px;
     }
 
     table.messagelist:not(.records-table) td.subject:has(> span.attachment > span) > .subject {
-      padding-right: 60px;
+      padding-inline-end: 60px;
     }
 
     html.density-compact table.messagelist:not(.records-table) > tbody > tr {
@@ -614,7 +615,7 @@
     }
 
     .gm-selection-count {
-      margin-right: auto;
+      margin-inline-end: auto;
       font-weight: 600;
     }
   }
@@ -635,7 +636,7 @@
     justify-content: center;
     width: 24px;
     flex: 0 0 24px;
-    margin-left: -8px;
+    margin-inline-start: -8px;
     padding: 0;
     order: 0;
   }
@@ -679,8 +680,9 @@
     transform: rotate(-90deg);
   }
 
-  /* thread children: the inline padding-left core sets becomes a soft indent guide */
-  table.messagelist:not(.records-table) > tbody > tr > td.subject[style*='padding-left'] {
+  /* thread children: core's inline padding (moved to padding-inline-start by mail.js) becomes
+     a soft indent guide */
+  table.messagelist:not(.records-table) > tbody > tr > td.subject.gm-thread-child {
     box-shadow: inset 2px 0 0 var(--color-outline-variant);
   }
 }

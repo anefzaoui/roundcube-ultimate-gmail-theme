@@ -1,0 +1,39 @@
+<?php
+
+$labels = [];
+$labels['minimize'] = 'מזעור';
+$labels['fullscreen'] = 'מסך מלא';
+$labels['errorloadingheaders'] = 'לא ניתן לטעון את הכותרות';
+$labels['hours'] = 'שעה';
+$labels['minutes'] = 'דקה';
+$labels['clear'] = 'ניקוי';
+// strings of the other phase-3 features (quick settings, search chips, shortcuts, empty panes)
+$labels['gm_quicksettings'] = 'הגדרות מהירות';
+$labels['gm_allsettings'] = 'לכל ההגדרות';
+$labels['gm_density'] = 'צפיפות';
+$labels['gm_density_default'] = 'ברירת מחדל';
+$labels['gm_density_comfortable'] = 'נוחה';
+$labels['gm_density_compact'] = 'צפופה';
+$labels['gm_theme'] = 'עיצוב';
+$labels['gm_theme_system'] = 'ברירת המחדל של המערכת';
+$labels['gm_conversationview'] = 'תצוגת שיחות';
+$labels['gm_conversationview_hint'] = 'קיבוץ ההודעות של שיחה אחת';
+$labels['gm_anytime'] = 'בכל זמן';
+$labels['gm_shortcuts'] = 'מקשי קיצור';
+$labels['gm_shortcuts_on'] = 'מקשי הקיצור פעילים';
+$labels['gm_wm_mail'] = 'לא נבחרה הודעה';
+$labels['gm_wm_mail_text'] = 'בחרו הודעה כדי לקרוא אותה כאן.';
+$labels['gm_wm_contact'] = 'לא נבחר איש קשר';
+$labels['gm_wm_contact_text'] = 'בחרו איש קשר כדי לראות את פרטיו.';
+$labels['gm_wm_settings'] = 'ההעדפות שלך';
+$labels['gm_wm_settings_text'] = 'בחרו מקטע כדי להתאים את הדואר שלך.';
+$labels['gm_wm_folders'] = 'התיקיות שלך';
+$labels['gm_wm_folders_text'] = 'בחרו תיקייה כדי לנהל את הגדרותיה.';
+$labels['gm_wm_identities'] = 'הזהויות שלך';
+$labels['gm_wm_identities_text'] = 'בחרו זהות כדי לערוך את פרטיה ואת החתימה.';
+$labels['gm_wm_responses'] = 'תגובות שמורות';
+$labels['gm_wm_responses_text'] = 'צרו תגובה או בחרו אחת לעריכה.';
+$labels['gm_wm_filters'] = 'מסנני דואר';
+$labels['gm_wm_filters_text'] = 'בחרו מסנן כדי לערוך את הכללים והפעולות שלו.';
+$labels['gm_wm_carddav'] = 'פנקסי כתובות מחוברים';
+$labels['gm_wm_carddav_text'] = 'הוסיפו חשבון או בחרו פנקס כתובות לניהול.';

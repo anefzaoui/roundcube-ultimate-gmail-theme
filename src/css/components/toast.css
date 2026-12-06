@@ -4,7 +4,7 @@
   #messagestack,
   .gm-toasts {
     position: fixed;
-    left: 24px;
+    inset-inline-start: 24px;
     bottom: 24px;
     z-index: 1200;
     display: flex;
@@ -24,7 +24,8 @@
     max-width: 100%;
     min-width: 280px;
     min-height: 48px;
-    padding: 10px 8px 10px 16px;
+    padding-block: 10px;
+    padding-inline: 16px 8px;
     border-radius: var(--radius-sm);
     background: var(--color-inverse-surface);
     color: var(--color-inverse-on-surface);
@@ -105,7 +106,7 @@
     place-items: center;
     width: 32px;
     height: 32px;
-    margin-left: auto;
+    margin-inline-start: auto;
     flex-shrink: 0;
     border-radius: 50%;
     color: inherit;
@@ -120,7 +121,7 @@
     height: 18px;
     border-radius: 50%;
     border: 2px solid currentcolor;
-    border-right-color: transparent;
+    border-inline-end-color: transparent;
     animation: gm-spin 800ms linear infinite;
     flex-shrink: 0;
   }
@@ -134,8 +135,8 @@
   @media (width <= 600px) {
     #messagestack,
     .gm-toasts {
-      left: 8px;
-      right: 8px;
+      inset-inline-start: 8px;
+      inset-inline-end: 8px;
       bottom: 8px;
       max-width: none;
     }

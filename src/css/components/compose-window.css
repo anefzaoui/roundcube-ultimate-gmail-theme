@@ -4,7 +4,7 @@
   .gm-cwin {
     position: fixed;
     bottom: 0;
-    right: 72px;
+    inset-inline-end: 72px;
     width: min(600px, calc(100vw - 32px));
     height: min(616px, calc(100vh - 80px));
     z-index: 700;
@@ -21,7 +21,7 @@
       transform 200ms var(--ease-emphasized),
       width 200ms var(--ease-standard),
       height 200ms var(--ease-standard),
-      right 200ms var(--ease-standard);
+      inset-inline-end 200ms var(--ease-standard);
   }
 
   .gm-cwin.gm-visible {
@@ -37,9 +37,10 @@
   .gm-cwin[data-state='full'] {
     top: 40px;
     bottom: auto;
-    left: 50%;
-    right: auto !important;
-    transform: translateX(-50%);
+    /* centred in both directions: equal insets + auto margins (no physical translate) */
+    inset-inline: 0 !important;
+    margin-inline: auto;
+    transform: none;
     width: min(1140px, calc(100vw - 80px));
     height: calc(100vh - 80px);
     border-radius: var(--radius-sm);
@@ -58,7 +59,8 @@
     display: flex;
     align-items: center;
     height: 40px;
-    padding: 0 8px 0 16px;
+    padding-block: 0;
+    padding-inline: 16px 8px;
     background: var(--color-surface-container);
     color: var(--color-on-primary-container);
     cursor: default;
@@ -144,7 +146,7 @@
 @layer components {
   .gm-cwin-title[data-status]::after {
     content: attr(data-status);
-    margin-left: 12px;
+    margin-inline-start: 12px;
     font: 400 var(--text-xs) / 16px var(--font-sans);
     color: var(--color-on-surface-variant);
   }

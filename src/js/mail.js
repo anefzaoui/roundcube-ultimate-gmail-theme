@@ -54,6 +54,22 @@ function decorateRow(row) {
   const flagsCell = el.querySelector('td.flags');
   if (!subjectCell) return;
 
+  // thread depth: core writes "padding-left: N !important" inline; the indent belongs on the
+  // start side, which is the right in RTL
+  const indent = subjectCell.style.getPropertyValue('padding-left');
+  if (indent && parseFloat(indent) > 0) {
+    subjectCell.style.removeProperty('padding-left');
+    subjectCell.style.setProperty('padding-inline-start', indent, 'important');
+    subjectCell.classList.add('gm-thread-child');
+  }
+  // subjects and names read in their own direction (an Arabic subject in an English list); set on
+  // the inline text, so the bidi order is right while the column keeps the UI's alignment
+  for (const t of subjectCell.querySelectorAll(
+    ':scope > .subject a, :scope > .fromto .adr, :scope > .fromto > span:not(.adr)'
+  )) {
+    t.setAttribute('dir', 'auto');
+  }
+
   // Gmail order: [checkbox] star · avatar+sender · subject · attachment · date · (hover actions)
   const star = flagsCell?.querySelector('span.flag');
   if (star) subjectCell.prepend(star);
@@ -265,8 +281,8 @@ function buildSummary() {
   el.className = 'gm-msg-summary';
   el.innerHTML = `
     <div class="gm-msg-line1">
-      <span class="gm-msg-name"></span>
-      <span class="gm-msg-email"></span>
+      <span class="gm-msg-name" dir="auto"></span>
+      <span class="gm-msg-email" dir="ltr"></span>
       <span class="gm-msg-flags"></span>
       <span class="gm-msg-date"></span>
     </div>
@@ -307,9 +323,34 @@ function buildSummary() {
   if (add) el.querySelector('.gm-msg-email').after(add.cloneNode(true));
 }
 
+// direction of a text from its first strong character (dir="auto" can't be used on the subject
+// heading: its first text is the hidden "Subject:" label, in the UI's language)
+const RTL_CHAR = /[\u0590-\u08ff\ufb1d-\ufdff\ufe70-\ufeff]/;
+const STRONG_CHAR = /[A-Za-z\u00c0-\u02af\u0370-\u052f\u0590-\u08ff\ufb1d-\ufdff\ufe70-\ufeff]/;
+function textDir(text) {
+  const c = (text || '').match(STRONG_CHAR)?.[0];
+  return c && RTL_CHAR.test(c) ? 'rtl' : 'ltr';
+}
+
 function decorateMessageHeader() {
   replaceAuthresIcons();
   buildSummary();
+  const subject = document.querySelector('#message-header h2.subject');
+  if (subject && !subject.hasAttribute('dir')) {
+    const own = [...subject.childNodes]
+      .filter((n) => n.nodeType === 3)
+      .map((n) => n.textContent)
+      .join('');
+    subject.setAttribute('dir', textDir(own));
+  }
+  // each part takes the direction of its own text, like Gmail: an Arabic message
+  // reads right-to-left in an English UI and an English one left-to-right in Arabic. Elements
+  // inside an HTML part that carry the sender's own dir keep it (an inner dir always wins).
+  for (const el of document.querySelectorAll(
+    '#messagebody div.message-part > div.pre, #messagebody div.message-part > pre, #messagebody div.message-htmlpart'
+  )) {
+    if (!el.hasAttribute('dir')) el.setAttribute('dir', 'auto');
+  }
   const img = document.querySelector('#message-header img.contactphoto');
   if (!img) return;
   const { name, email: addr } = parseSender(

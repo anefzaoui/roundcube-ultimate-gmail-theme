@@ -5,7 +5,8 @@
     grid-template-columns: auto minmax(0, 1fr) auto;
     align-items: center;
     height: var(--spacing-header);
-    padding: 0 8px 0 0;
+    padding-block: 0;
+    padding-inline: 0 8px;
     gap: 8px;
   }
 
@@ -13,7 +14,7 @@
     display: flex;
     align-items: center;
     gap: 4px;
-    padding-left: 12px;
+    padding-inline-start: 12px;
     min-width: var(--spacing-nav);
     max-width: 320px;
   }
@@ -23,7 +24,8 @@
     align-items: center;
     gap: 8px;
     height: 40px;
-    padding: 0 8px 0 4px;
+    padding-block: 0;
+    padding-inline: 4px 8px;
     color: var(--color-on-surface-variant);
     text-decoration: none;
     min-width: 0;
@@ -58,7 +60,7 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    padding-right: 8px;
+    padding-inline-end: 8px;
   }
 
   /* Keep the identity_switch anchor in the DOM without duplicating the account label. */
@@ -100,7 +102,8 @@
     min-height: 48px;
     border: 0;
     background: transparent;
-    padding: 0 8px 0 56px;
+    padding-block: 0;
+    padding-inline: 56px 8px;
     font: 400 16px / 24px var(--font-sans);
     box-shadow: none;
   }
@@ -112,14 +115,14 @@
 
   .gm-search .button.search {
     position: absolute;
-    left: 8px;
+    inset-inline-start: 8px;
     top: 4px;
     color: var(--color-on-surface-variant);
   }
 
   .gm-search .button.reset,
   .gm-search .button.options {
-    margin-right: 4px;
+    margin-inline-end: 4px;
   }
 
   .gm-search .button.reset {
@@ -135,7 +138,7 @@
   .gm-search-options {
     position: fixed;
     top: 56px;
-    left: var(--spacing-nav);
+    inset-inline-start: var(--spacing-nav);
     width: min(720px, calc(100vw - var(--spacing-nav) - 24px));
     max-height: calc(100vh - 80px);
     overflow: auto;
@@ -146,7 +149,7 @@
   }
 
   html.nav-collapsed .gm-search-options {
-    left: var(--spacing-nav-rail);
+    inset-inline-start: var(--spacing-nav-rail);
   }
 
   .gm-search-options.hidden {
@@ -409,7 +412,7 @@
 
     .gm-header-start {
       min-width: 0;
-      padding-left: 8px;
+      padding-inline-start: 8px;
     }
 
     .gm-search {
@@ -419,7 +422,7 @@
     }
 
     .gm-search-options {
-      left: 8px;
+      inset-inline-start: 8px;
       width: calc(100vw - 16px);
     }
   }
@@ -469,7 +472,7 @@
 
   .gm-search .button.options {
     display: inline-flex;
-    margin-right: 4px;
+    margin-inline-end: 4px;
   }
 }
 
@@ -506,7 +509,8 @@
     min-height: 40px;
     border: 0;
     background: transparent;
-    padding: 0 8px 0 44px;
+    padding-block: 0;
+    padding-inline: 44px 8px;
     box-shadow: none;
     font-size: var(--text-base);
   }
@@ -540,7 +544,7 @@
 
   .searchbar .button.search {
     position: absolute;
-    left: 2px;
+    inset-inline-start: 2px;
     top: 2px;
   }
 
@@ -576,7 +580,7 @@
 
     .gm-header-start {
       min-width: 0;
-      padding-left: 4px;
+      padding-inline-start: 4px;
     }
 
     #layout-header {

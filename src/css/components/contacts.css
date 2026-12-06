@@ -4,7 +4,8 @@
   /* ---- list rows ---- */
   #contactlist-content .listing:not(.messagelist) tr {
     min-height: 40px;
-    padding: 0 16px 0 12px;
+    padding-block: 0;
+    padding-inline: 12px 16px;
   }
 
   table.contactlist tr > td.name {
@@ -24,7 +25,7 @@
     font: 500 14px / 1 var(--font-sans);
     font-family: var(--font-sans);
     content: attr(data-initial);
-    margin-right: 0;
+    margin-inline-end: 0;
     flex-shrink: 0;
   }
 
@@ -167,7 +168,7 @@
   }
 
   .contact-head.readonly .source .label {
-    margin-right: 4px;
+    margin-inline-end: 4px;
   }
 
   /* edit head: name grid, label above input */
@@ -252,7 +253,7 @@
 
   fieldset.contactfieldgroup > legend {
     grid-column: 1;
-    float: left;
+    float: inline-start;
     width: 120px;
     margin: 0;
     padding: 10px 0 0;

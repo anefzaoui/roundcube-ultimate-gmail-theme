@@ -7,11 +7,14 @@
     display: none !important;
   }
 
+  /* visually hidden, read by screen readers. Clipped in place rather than moved off-screen: a
+     far negative offset becomes a 10000px scrollable overflow in right-to-left pages */
   .voice {
     position: absolute;
-    left: -10000px;
     width: 1px;
     height: 1px;
     overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 }

@@ -104,7 +104,7 @@
   .gm-toast.loading {
     position: fixed;
     top: 8px;
-    left: 50%;
+    left: 50%; /* centred: physical on purpose, symmetric in both directions */
     bottom: auto;
     transform: translateX(-50%);
     min-height: 32px;
@@ -127,7 +127,7 @@
     width: 14px;
     height: 14px;
     border: 2px solid currentcolor;
-    border-right-color: transparent;
+    border-inline-end-color: transparent;
     border-radius: 50%;
     animation: gm-spin 0.8s linear infinite;
   }

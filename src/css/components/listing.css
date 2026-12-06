@@ -28,7 +28,8 @@
     align-items: center;
     gap: 16px;
     min-height: 40px;
-    padding: 8px 16px 8px 24px;
+    padding-block: 8px;
+    padding-inline: 24px 16px;
     color: var(--color-on-surface);
     text-decoration: none;
     cursor: pointer;
@@ -42,7 +43,8 @@
     display: flex;
     align-items: center;
     min-height: 40px;
-    padding: 0 16px 0 24px;
+    padding-block: 0;
+    padding-inline: 24px 16px;
     gap: 16px;
     cursor: pointer;
     transition: background-color 100ms var(--ease-standard);
@@ -95,12 +97,13 @@
 
   #subscription-table li > a {
     flex: 1 1 auto;
-    margin-right: 0;
+    margin-inline-end: 0;
   }
 
   #subscription-table li > input[type='checkbox'],
   #subscription-table li > .custom-switch {
-    margin: 0 16px 0 8px;
+    margin-block: 0;
+    margin-inline: 8px 16px;
     flex: 0 0 auto;
   }
 
@@ -127,7 +130,7 @@
     color: var(--color-on-surface-variant);
     content: var(--ico-description);
     flex-shrink: 0;
-    margin-right: 16px;
+    margin-inline-end: 16px;
     vertical-align: middle;
   }
 
@@ -238,7 +241,7 @@
 
   #subscription-table tr > td.subscribed {
     flex: 0 0 auto;
-    padding-right: 8px;
+    padding-inline-end: 8px;
   }
 
   #subscription-table tr > td.name::before {
@@ -246,7 +249,7 @@
     font-size: 20px;
     color: var(--color-on-surface-variant);
     content: var(--ico-folder);
-    margin-right: 16px;
+    margin-inline-end: 16px;
   }
 
   #subscription-table tr.inbox > td.name::before {
@@ -267,7 +270,7 @@
 
   /* tree indentation in folder tables */
   #subscription-table tr[class*='level'] > td.name {
-    padding-left: 24px;
+    padding-inline-start: 24px;
   }
 
   /* identities / responses lists */
@@ -276,7 +279,7 @@
     font-family: var(--font-icons);
     font-size: 20px;
     color: var(--color-on-surface-variant);
-    margin-right: 16px;
+    margin-inline-end: 16px;
     content: var(--ico-person);
   }
 

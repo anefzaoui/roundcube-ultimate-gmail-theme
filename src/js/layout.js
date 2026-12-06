@@ -1,5 +1,7 @@
 // Layout engine: maintains the <html> class contract (touch, layout-{phone,small,normal,large},
 // nav-collapsed) and responsive panels. Up to 1024px, use a drawer and one main panel.
+import { isRtl } from './dir.js';
+
 const BREAKPOINTS = [
   ['phone', 0, 480],
   ['small', 481, 1024],
@@ -62,8 +64,10 @@ function initPaneResizer() {
   const MIN_CONTENT = 320;
 
   const clampWidth = (desired) => {
-    const listLeft = listEl.getBoundingClientRect().left;
-    const avail = layoutEl.clientWidth - listLeft - 16;
+    // room from the list's start edge to the layout's end edge (left→right in LTR, right→left in RTL)
+    const lr = listEl.getBoundingClientRect();
+    const box = layoutEl.getBoundingClientRect();
+    const avail = (isRtl() ? lr.right - box.left : box.right - lr.left) - 16;
     if (avail <= MIN_LIST + MIN_CONTENT) return Math.max(MIN_LIST, Math.round(avail * 0.45));
     return Math.round(Math.min(avail - MIN_CONTENT, Math.max(MIN_LIST, desired)));
   };
@@ -133,7 +137,8 @@ function initPaneResizer() {
     }
     if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
     e.preventDefault();
-    const step = (e.shiftKey ? 64 : 16) * (e.key === 'ArrowLeft' ? -1 : 1);
+    // the arrow moves the divider: towards the list's start makes the list narrower
+    const step = (e.shiftKey ? 64 : 16) * ((e.key === 'ArrowLeft') !== isRtl() ? -1 : 1);
     // the grid animates column changes: start from the last value set, not the moving width
     const current =
       parseFloat(layoutEl.style.getPropertyValue('--gm-list-width')) ||
@@ -157,7 +162,8 @@ function initPaneResizer() {
     }
 
     const onMove = (ev) => {
-      currentWidth = clampWidth(startWidth + (ev.clientX - startX));
+      const dx = ev.clientX - startX;
+      currentWidth = clampWidth(startWidth + (isRtl() ? -dx : dx));
       layoutEl.style.setProperty('--gm-list-width', `${currentWidth}px`);
     };
 

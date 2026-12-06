@@ -149,7 +149,7 @@
 
   label > input[type='checkbox'],
   label > input[type='radio'] {
-    margin-right: 10px;
+    margin-inline-end: 10px;
   }
 
   /* toggle switch (Elastic custom-switch markup or .gm-switch) */
@@ -194,7 +194,8 @@
     pointer-events: none;
     width: 1px;
     height: 1px;
-    inset: 0 auto auto 0;
+    inset-block: 0 auto;
+    inset-inline: 0 auto;
   }
 
   .gm-select-btn {
@@ -204,13 +205,14 @@
     gap: 8px;
     width: 100%;
     min-height: 40px;
-    padding: 8px 8px 8px 12px;
+    padding-block: 8px;
+    padding-inline: 12px 8px;
     border: 1px solid var(--color-outline);
     border-radius: var(--radius-sm);
     background: var(--color-surface);
     color: var(--color-on-surface);
     font: var(--text-base) / 20px var(--font-sans);
-    text-align: left;
+    text-align: start;
     cursor: pointer;
   }
 
@@ -326,7 +328,7 @@
   .propform tr > th {
     padding: 8px 0;
     vertical-align: middle;
-    text-align: left;
+    text-align: start;
   }
 
   .propform tr > td.title,
@@ -334,7 +336,7 @@
   .form-group.row > label,
   .col-form-label {
     width: 240px;
-    padding-right: 16px;
+    padding-inline-end: 16px;
     color: var(--color-on-surface-variant);
     font-weight: 500;
   }
@@ -412,7 +414,7 @@
     background: transparent;
     color: var(--color-on-surface);
     font: inherit;
-    text-align: left;
+    text-align: start;
     overflow-wrap: anywhere;
     cursor: pointer;
   }

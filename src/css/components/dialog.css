@@ -53,7 +53,8 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    padding: 24px 16px 8px 24px;
+    padding-block: 24px 8px;
+    padding-inline: 24px 16px;
   }
 
   .gm-dialog-title {
@@ -63,7 +64,8 @@
   }
 
   .gm-dialog-close {
-    margin: -8px -4px -8px 0;
+    margin-block: -8px;
+    margin-inline: 0 -4px;
   }
 
   .gm-dialog-body {
