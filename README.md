@@ -1,7 +1,7 @@
 # Ultimate Gmail Theme for Roundcube
 
 <p align="center">
-  <img src="docs/screenshots/01-inbox-light.png" alt="A populated demo inbox with sender avatars and a message preview in light mode" width="920">
+  <img src="docs/screenshots/01-inbox-light.png" alt="The theme in light mode: folders, the message list and a message open in the reading pane" width="920">
 </p>
 
 <p align="center">
@@ -124,22 +124,26 @@ identifiers preserves template, asset and plugin integration paths.
 
 ## Screenshots
 
-Actual theme renders with a populated fictional inbox and contact list. Names, addresses, messages,
-counts and branding are demonstration data applied for these captures. Plugin-dependent controls
-appear where the corresponding plugins are installed.
+Actual theme renders from the test lab (Roundcube 1.7.7) with fictional accounts, mail and
+contacts; nothing in them is real. Plugin-dependent controls appear where those plugins are
+installed.
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/screenshots/01-inbox-light.png" alt="Full demo inbox in light mode"><br><sub><b>Light inbox</b>: varied senders, read/unread states and a complete message preview.</sub></td>
-    <td width="50%"><img src="docs/screenshots/02-inbox-dark.png" alt="Full demo inbox in dark mode"><br><sub><b>Dark inbox</b>: coordinated surfaces, readable text and colored sender initials.</sub></td>
+    <td width="50%"><img src="docs/screenshots/01-inbox-light.png" alt="Work folder in light mode with a message open in the reading pane, Reply, Reply all and Forward under it"><br><sub><b>Light</b>: folders, the message list and the reading pane, with Reply, Reply all and Forward under the message.</sub></td>
+    <td width="50%"><img src="docs/screenshots/02-inbox-dark.png" alt="The same view in dark mode"><br><sub><b>Dark</b>: the same view on the dark surfaces.</sub></td>
   </tr>
   <tr>
-    <td><img src="docs/screenshots/03-compose.png" alt="Rich-text draft with fictional recipients and message content"><br><sub><b>Composition</b>: recipient chips, a formatted draft and the editor toolbar.</sub></td>
-    <td><img src="docs/screenshots/04-labels.png" alt="Label menu open over the populated demo inbox"><br><sub><b>Labels</b>: full-width menu rows, consistent icons and readable colors.</sub></td>
+    <td><img src="docs/screenshots/03-compose.png" alt="Floating compose window with two recipient chips, a subject and a formatted draft"><br><sub><b>Compose</b>: the floating window with recipient chips and the formatting bar.</sub></td>
+    <td><img src="docs/screenshots/04-quick-settings.png" alt="Quick settings panel open beside the message list: density, theme and conversation view"><br><sub><b>Quick settings</b>: density, theme and conversation view behind the gear.</sub></td>
   </tr>
   <tr>
-    <td align="center"><img src="docs/screenshots/05-mobile.png" alt="Populated inbox on a phone" width="300"><br><sub><b>Phone layout</b>: readable two-line rows and navigation sized for smaller screens.</sub></td>
-    <td><img src="docs/screenshots/06-contacts.png" alt="Fictional address book with a populated contact profile"><br><sub><b>Contacts</b>: a populated address book, letter avatars and contact details.</sub></td>
+    <td align="center"><img src="docs/screenshots/05-mobile.png" alt="Message list on a phone with the extended Compose button" width="300"><br><sub><b>Phone</b>: two-line rows and the extended Compose button.</sub></td>
+    <td align="center"><img src="docs/screenshots/08-mobile-dark.png" alt="A message on a phone in dark mode with Reply, Reply all and Forward" width="300"><br><sub><b>Phone, dark</b>: reading a message, the reply buttons under it.</sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/07-rtl.png" alt="The interface in Arabic, mirrored right to left, with an Arabic message open"><br><sub><b>Right to left</b>: the Arabic interface, mirrored, with an Arabic message.</sub></td>
+    <td><img src="docs/screenshots/06-contacts.png" alt="Address book with a fictional contact open"><br><sub><b>Contacts</b>: the address book with letter avatars and a contact card.</sub></td>
   </tr>
 </table>
 
@@ -288,6 +292,7 @@ CPU quota and low process/I/O priority. Apply the same limits to the standalone 
 | [Architecture](docs/ARCHITECTURE.md)    | Component structure, CSS layers and Roundcube contracts.     |
 | [UI audit](docs/UI-AUDIT-2026-09-11.md) | Reviewed layouts, functional checks and verification limits. |
 | [Bug log](docs/BUGS.md)                 | Fixed issues and outstanding follow-ups.                     |
+| [Changelog](CHANGELOG.md)               | Changes per release, newest first.                           |
 
 ## Status and compatibility
 
