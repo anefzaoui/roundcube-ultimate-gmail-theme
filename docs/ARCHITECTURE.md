@@ -17,6 +17,10 @@ Every component file wraps its rules in `@layer components`. Consequences:
   specificity (0,0,1) and every mapping wins. Default glyph: `more_horiz` for toolbar buttons,
   empty box for menu items.
 - Dark mode: tokens redefined under `html.dark-mode`; `@custom-variant dark` for utilities.
+  HTML mail that sets its own colours (`bgcolor`, inline `background`/`color`, `<font color>`, a
+  coloured body or `<style>`) gets `.gm-own-colors` (`message-colors.js`) and is shown as designed on
+  a light card with the light tokens (`message-colors.css`); the compose editor does the same when it
+  holds such content (`compose.js` + `embed.css`). Mail without colours of its own follows dark mode.
   `layout.html` sets the class before first paint from the `colorMode` cookie (`dark|light|auto`).
 - Breakpoints: phone ≤480, small 481–1024 (one panel at a time, nav becomes a drawer), normal
   1025–1200, large >1200. CSS and layout classes share the 1024px drawer boundary.

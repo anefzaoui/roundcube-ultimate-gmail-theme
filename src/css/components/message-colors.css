@@ -1,0 +1,33 @@
+/* Dark mode, HTML mail with its own colours (message-colors.js sets .gm-own-colors): show it as
+   designed, on a light card, like Gmail. The card brings the light-theme tokens back so text the
+   mail leaves uncoloured, links and quotes stay readable on the mail's own light cells. Mail
+   without colours of its own keeps following dark mode. */
+@layer components {
+  html.dark-mode #messagebody div.message-htmlpart.gm-own-colors {
+    --color-surface: #ffffff;
+    --color-on-surface: #1f1f1f;
+    --color-on-surface-variant: #444746;
+    --color-outline-variant: #c4c7c5;
+    --color-link: #0b57d0;
+
+    color-scheme: light;
+    background: var(--color-surface);
+    color: var(--color-on-surface);
+    border-radius: var(--radius-lg);
+    overflow-x: auto;
+  }
+
+  /* the padding goes on core's body wrapper, so a mail that colours its <body> (bgcolor, which
+     core moves onto div.rcmBody) fills the whole card instead of sitting in a white frame */
+  html.dark-mode #messagebody div.message-htmlpart.gm-own-colors > .rcmBody {
+    padding: 16px;
+  }
+
+  html.dark-mode #messagebody div.message-htmlpart.gm-own-colors:not(:has(> .rcmBody)) {
+    padding: 16px;
+  }
+
+  html.dark-mode #messagebody div.message-htmlpart.gm-own-colors a:not([style*='color' i]) {
+    color: var(--color-link);
+  }
+}
