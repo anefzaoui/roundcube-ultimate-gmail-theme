@@ -94,6 +94,8 @@
         <div id="composebodycontainer">
             <label for="composebody" class="voice"><roundcube:label name="arialabelmessagebody" /></label>
             <roundcube:object name="composeBody" id="composebody" form="form" cols="70" rows="20" class="form-control" tabindex="1" />
+            <!-- Elastic builds this toolbar next to the plain-text editor; plugins (markdown_editor) add their buttons to it -->
+            <div class="editor-toolbar gm-editor-toolbar"></div>
             <roundcube:if condition="!in_array('htmleditor', (array)config:dont_override)" />
             <roundcube:object name="editorSelector" id="editor-selector" editorid="composebody" noform="true" class="hidden" />
             <roundcube:endif />
