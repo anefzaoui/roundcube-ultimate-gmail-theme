@@ -18,6 +18,8 @@ $labels['errorloadingheaders'] = 'تعذّر تحميل الترويسات';
 $labels['gm_anytime'] = 'أي وقت';
 $labels['hours'] = 'الساعة';
 $labels['minutes'] = 'الدقيقة';
+$labels['gm_shortcuts'] = 'اختصارات لوحة المفاتيح';
+$labels['gm_shortcuts_on'] = 'تفعيل اختصارات لوحة المفاتيح';
 $labels['clear'] = 'مسح';
 // empty reading / detail panes (watermark.html)
 $labels['gm_wm_mail'] = 'لم يتم تحديد أي رسالة';

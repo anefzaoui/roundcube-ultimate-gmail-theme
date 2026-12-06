@@ -21,6 +21,7 @@ import { lists } from './lists.js';
 import { loading } from './loading.js';
 import { datetime } from './datetime.js';
 import { tooltip } from './tooltip.js';
+import { shortcuts } from './shortcuts.js';
 import { contactDialog } from './contact-dialog.js';
 import { fab } from './fab.js';
 import { mobile } from './mobile.js';
@@ -52,6 +53,7 @@ const boot = () => {
   loading.init();
   datetime.init();
   tooltip.init();
+  shortcuts.init();
   contactDialog.init();
   fab.init();
   mobile.init();

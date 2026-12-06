@@ -1,0 +1,87 @@
+/* Keyboard shortcuts sheet (shortcuts.js): the on/off switch, then keys and what they do in two
+   columns; keys drawn as small keycaps. */
+@layer components {
+  .gm-dialog-shortcuts {
+    width: min(640px, calc(100vw - 32px));
+  }
+
+  .gm-shortcuts-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-block: 4px 12px;
+    margin-block-end: 8px;
+    border-block-end: 1px solid var(--color-outline-variant);
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  .gm-shortcuts-list {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 6px 16px;
+    margin: 0;
+    font-size: var(--text-base);
+  }
+
+  @media (width > 600px) {
+    .gm-shortcuts-list {
+      grid-template-columns: max-content 1fr max-content 1fr;
+    }
+  }
+
+  .gm-shortcuts-list dt {
+    display: flex;
+    gap: 4px;
+    justify-content: flex-end;
+  }
+
+  .gm-shortcuts-list dd {
+    margin: 0;
+    color: var(--color-on-surface-variant);
+    align-self: center;
+  }
+
+  .gm-shortcuts-list kbd {
+    display: inline-grid;
+    place-items: center;
+    min-width: 24px;
+    height: 24px;
+    padding-inline: 6px;
+    border: 1px solid var(--color-outline-variant);
+    border-block-end-width: 2px;
+    border-radius: var(--radius-xs);
+    background: var(--color-surface-container);
+    color: var(--color-on-surface);
+    font: 500 var(--text-sm) / 1 var(--font-mono);
+  }
+
+  .menu a.keyboard::before {
+    content: var(--ico-keyboard);
+  }
+
+  /* snackbars, closer to Gmail's: no status icon on plain notices and confirmations, and core's
+     own action links (contact delete "Undo") drawn as the snackbar's text button */
+  #messagestack > div.notice::before,
+  #messagestack > div.confirmation::before,
+  .gm-toast.notice::before,
+  .gm-toast.confirmation::before {
+    content: none;
+  }
+
+  #messagestack > div a,
+  #messagestack > div a:visited {
+    margin-inline-start: 8px;
+    padding-block: 6px;
+    padding-inline: 8px;
+    border-radius: var(--radius-xs);
+    color: var(--color-inverse-primary);
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  #messagestack > div a:hover {
+    background: rgb(255 255 255 / 0.08);
+  }
+}
