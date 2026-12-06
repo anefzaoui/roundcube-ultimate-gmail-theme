@@ -220,12 +220,30 @@
     padding: 0;
   }
 
-  .listing.folderlist ul ul li > a {
+  /* .listing.folderlist is the root <ul> itself: one nested ul is the first level */
+  .listing.folderlist ul li > a {
     padding-left: 46px;
   }
 
-  .listing.folderlist ul ul ul li > a {
+  .listing.folderlist ul ul li > a {
     padding-left: 66px;
+  }
+
+  .listing.folderlist ul ul ul li > a {
+    padding-left: 86px;
+  }
+
+  /* the expand toggle (a sibling of the link) moves with its level */
+  .listing.folderlist ul li > .treetoggle {
+    left: 24px;
+  }
+
+  .listing.folderlist ul ul li > .treetoggle {
+    left: 44px;
+  }
+
+  .listing.folderlist ul ul ul li > .treetoggle {
+    left: 64px;
   }
 
   .listing.treelist .treetoggle {
