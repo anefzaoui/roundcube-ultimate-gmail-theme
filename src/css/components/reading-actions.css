@@ -1,0 +1,161 @@
+/* Reading pane, Gmail style (reading-actions.js + message.html): attachments as cards under the
+   message body, then Reply / Reply all / Forward as outlined pill buttons. Logical properties
+   only, so the whole block mirrors in right-to-left languages. */
+@layer components {
+  /* attachments go under the body, after a divider, like Gmail */
+  #message-content .leftcol {
+    order: 2;
+    padding-block-start: 16px;
+    border-block-start: 1px solid var(--color-outline-variant);
+  }
+
+  #message-content #attachment-list {
+    flex: 1 1 100%;
+    gap: 12px;
+  }
+
+  #message-content #attachment-list > li {
+    position: relative;
+    display: grid;
+    grid-template-rows: 1fr auto;
+    width: 180px;
+    max-width: none;
+    height: 112px;
+    padding: 0;
+    border: 1px solid var(--color-outline-variant);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface);
+    overflow: hidden;
+    transition: box-shadow 150ms var(--ease-standard);
+  }
+
+  #message-content #attachment-list > li:hover,
+  #message-content #attachment-list > li:focus-within {
+    box-shadow: var(--shadow-fab);
+  }
+
+  .gm-att-preview {
+    display: grid;
+    place-items: center;
+    background: var(--color-surface-container);
+    color: var(--color-on-surface-variant);
+  }
+
+  .gm-att-preview .ico {
+    font-size: 36px;
+  }
+
+  #attachment-list > li.pdf .gm-att-preview {
+    color: var(--color-error);
+  }
+
+  #attachment-list > li.image .gm-att-preview {
+    color: var(--color-primary);
+  }
+
+  #message-content #attachment-list > li > a.filename {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    min-width: 0;
+    padding-block: 6px;
+    padding-inline: 10px;
+  }
+
+  /* the chip's leading clip glyph is replaced by the preview area */
+  #message-content #attachment-list > li > a.filename::before {
+    content: none;
+  }
+
+  #message-content #attachment-list > li > a.filename::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  #message-content #attachment-list .attachment-name {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--color-on-surface);
+  }
+
+  #message-content #attachment-list .attachment-size {
+    font-size: var(--text-xs);
+    line-height: 16px;
+  }
+
+  .gm-att-download {
+    position: absolute;
+    inset-block-start: 6px;
+    inset-inline-end: 6px;
+    z-index: 1;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--color-surface);
+    color: var(--color-on-surface-variant);
+    box-shadow: var(--shadow-fab);
+    opacity: 0;
+    transition: opacity 120ms var(--ease-standard);
+  }
+
+  #attachment-list > li:hover .gm-att-download,
+  .gm-att-download:focus-visible,
+  html.touch .gm-att-download {
+    opacity: 1;
+  }
+
+  /* reply / reply all / forward */
+  .gm-reply-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-block: 24px 16px;
+    padding-inline: 56px 0;
+  }
+
+  .gm-reply-actions .gm-btn {
+    height: 40px;
+    padding-inline: 16px 20px;
+    border: 1px solid var(--color-outline);
+    background: transparent;
+    color: var(--color-on-surface-variant);
+  }
+
+  .gm-reply-actions .gm-btn:hover {
+    background: var(--color-state-hover);
+  }
+
+  .gm-reply-actions .gm-btn .ico {
+    font-size: 20px;
+  }
+
+  /* below 768px the message body drops its 56px avatar indent (content.css): so does the bar */
+  @media (width <= 768px) {
+    .gm-reply-actions {
+      padding-inline-start: 0;
+    }
+  }
+
+  /* phones (the preview frame is narrower than 768px on desktop too, so this keys on 480px) */
+  @media (width <= 480px) {
+    .gm-reply-actions {
+      padding-inline: 0;
+    }
+
+    .gm-reply-actions .gm-btn {
+      flex: 1 1 0;
+      min-width: max-content;
+      justify-content: center;
+    }
+
+    #message-content #attachment-list > li {
+      width: calc(50% - 6px);
+    }
+  }
+}

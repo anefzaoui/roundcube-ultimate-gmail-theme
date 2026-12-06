@@ -12,6 +12,7 @@ import { installCoreOverrides } from './core-overrides.js';
 import { buildUI } from './shim.js';
 import { avatars } from './avatars.js';
 import { mailUI } from './mail.js';
+import { readingActions } from './reading-actions.js';
 import { compose } from './compose.js';
 import { search } from './search.js';
 import { contactsUI } from './contacts.js';
@@ -40,6 +41,7 @@ const boot = () => {
   controls.init();
   avatars.init();
   mailUI.init();
+  readingActions.init();
   compose.init();
   search.init();
   contactsUI.init();

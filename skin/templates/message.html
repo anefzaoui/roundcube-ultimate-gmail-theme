@@ -1,5 +1,6 @@
 <roundcube:include file="includes/layout.html" />
 <roundcube:add_label name="allheaders" />
+<roundcube:add_label name="download" />
 <roundcube:add_label name="loading" />
 <roundcube:include file="includes/menu.html" condition="!env:framed && !env:extwin" />
 
@@ -84,6 +85,14 @@
 				<roundcube:object name="messageBody" id="messagebody" headertableclass="headers-table" />
 			</div>
 		</div>
+		<roundcube:if condition="env:mailbox != config:drafts_mbox" />
+		<!-- Gmail's reply / reply all / forward under the message (reading-actions.js runs them) -->
+		<div class="gm-reply-actions" role="group" aria-label="<roundcube:label name='arialabeltoolbar' />">
+			<button type="button" class="gm-btn gm-btn-outlined" data-gm-command="reply"><i class="ico ico-reply" aria-hidden="true"></i><roundcube:label name="reply" /></button>
+			<button type="button" class="gm-btn gm-btn-outlined" data-gm-command="reply-all"><i class="ico ico-reply-all" aria-hidden="true"></i><roundcube:label name="replyall" /></button>
+			<button type="button" class="gm-btn gm-btn-outlined" data-gm-command="forward"><i class="ico ico-forward" aria-hidden="true"></i><roundcube:label name="forward" /></button>
+		</div>
+		<roundcube:endif />
 	</div>
 </div>
 
