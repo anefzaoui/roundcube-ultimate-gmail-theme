@@ -74,6 +74,13 @@ export const compose = {
     const rc = window.rcmail;
     if (!rc || rc.env.action !== 'compose') return;
 
+    // Gmail's "Subject" placeholder, in the user's language (the field's own hidden label)
+    const subject = document.getElementById('compose-subject');
+    const subjectLabel = document.querySelector('label[for="compose-subject"]');
+    if (subject && subjectLabel && !subject.placeholder) {
+      subject.placeholder = subjectLabel.textContent.trim();
+    }
+
     // Elastic normally builds this menu; our skin owns that contract too.
     const spellMenu = document.getElementById('spell-menu');
     if (spellMenu) {

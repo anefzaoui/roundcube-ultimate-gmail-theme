@@ -71,8 +71,8 @@ export const composeWindow = {
       <div class="gm-cwin-head">
         <span class="gm-cwin-title">${label('compose')}</span>
         <span class="gm-cwin-actions">
-          <button type="button" class="gm-cwin-btn min" title="${label('minimize') || 'Minimize'}"><i class="ico ico-minimize" aria-hidden="true"></i></button>
-          <button type="button" class="gm-cwin-btn full" title="${label('fullscreen') || 'Full screen'}"><i class="ico ico-fullscreen" aria-hidden="true"></i></button>
+          <button type="button" class="gm-cwin-btn min" title="${label('minimize')}"><i class="ico ico-minimize" aria-hidden="true"></i></button>
+          <button type="button" class="gm-cwin-btn full" title="${label('fullscreen')}"><i class="ico ico-fullscreen" aria-hidden="true"></i></button>
           <button type="button" class="gm-cwin-btn close" title="${label('close')}"><i class="ico ico-close" aria-hidden="true"></i></button>
         </span>
       </div>

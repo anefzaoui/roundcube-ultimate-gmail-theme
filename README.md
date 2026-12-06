@@ -204,6 +204,7 @@ on that configuration. The theme can be used without the companion plugins.
 | Overrides for plugin stylesheets         | `src/css/plugin-overrides.css` |
 | Theme behavior and UI components         | `src/js/`                      |
 | Page templates                           | `skin/templates/`              |
+| Skin-only strings (translations)         | `skin/localization/`           |
 | Icon subset                              | `src/icons.txt`                |
 | Logo and app icons                       | `skin/images/`                 |
 
@@ -225,6 +226,7 @@ src/
 
 skin/
 ├── templates/              Roundcube templates
+├── localization/           Strings the skin adds to Roundcube's own
 ├── plugins/                Skin-side plugin assets
 ├── images/                 Logo and app icons
 ├── fonts/                  Generated font subsets
