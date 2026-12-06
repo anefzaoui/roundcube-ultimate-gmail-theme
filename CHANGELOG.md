@@ -4,9 +4,9 @@ All notable changes to the Ultimate Gmail Theme for Roundcube are recorded here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## Unreleased
+## 0.2.0 - 2026-12-06
 
-Planned as **v0.2.0**: closer to today's Gmail, right-to-left languages, and the fixes from the
+Closer to today's Gmail, right-to-left languages, and the fixes from the
 Roundcube 1.7.7 review.
 
 ### Added
