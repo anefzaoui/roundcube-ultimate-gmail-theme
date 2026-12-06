@@ -12,6 +12,7 @@ import { installCoreOverrides } from './core-overrides.js';
 import { buildUI } from './shim.js';
 import { avatars } from './avatars.js';
 import { mailUI } from './mail.js';
+import { readingActions } from './reading-actions.js';
 import { compose } from './compose.js';
 import { search } from './search.js';
 import { contactsUI } from './contacts.js';
@@ -25,7 +26,6 @@ import { ai } from './ai.js';
 import { apps } from './apps.js';
 import { avatarImages } from './avatar-images.js';
 import { messageColours } from './message-colors.js';
-import { readingActions } from './reading-actions.js';
 
 window.UI = buildUI();
 
@@ -41,6 +41,7 @@ const boot = () => {
   controls.init();
   avatars.init();
   mailUI.init();
+  readingActions.init();
   compose.init();
   search.init();
   contactsUI.init();
@@ -54,7 +55,6 @@ const boot = () => {
   apps.init();
   avatarImages.init();
   messageColours.init();
-  readingActions.init();
 };
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
 else boot();
