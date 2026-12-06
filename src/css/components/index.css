@@ -6,6 +6,7 @@
 @import './header.css';
 @import './nav.css';
 @import './menu.css';
+@import './quick-settings.css';
 @import './dialog.css';
 @import './toast.css';
 @import './list.css';
@@ -21,4 +22,3 @@
 @import './datetime.css';
 @import './tooltip.css';
 @import './ai.css';
-@import './quick-settings.css';
