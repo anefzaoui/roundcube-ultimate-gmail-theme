@@ -1,5 +1,6 @@
 /* Embedded content: message-part iframes and the TinyMCE editable body (editor_css_location). */
 @import './tokens.css';
+@import './generated/fonts.css';
 
 html,
 body {

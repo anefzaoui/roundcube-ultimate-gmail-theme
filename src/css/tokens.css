@@ -5,8 +5,7 @@
 @theme static {
   /* ---- fonts ---- */
   --font-sans:
-    'Google Sans', 'Roboto Flex', Roboto, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial,
-    sans-serif;
+    'Roboto Flex', Roboto, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
   --font-mono: ui-monospace, 'Roboto Mono', Menlo, Consolas, monospace;
   --font-icons: 'gm-icons';
 
