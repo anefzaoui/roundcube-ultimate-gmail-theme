@@ -15,6 +15,7 @@
     letter-spacing: 0.1px;
     box-shadow: var(--shadow-fab-hover);
     transition:
+      inset-block-end 200ms var(--ease-emphasized),
       padding 200ms var(--ease-emphasized),
       gap 200ms var(--ease-emphasized),
       opacity 150ms var(--ease-standard);
@@ -34,6 +35,13 @@
 
   .gm-fab-compose.gm-fab-shrunk .gm-fab-label {
     max-width: 0;
+  }
+
+  /* phones: snackbars span the bottom edge, so the button moves up while one is shown (Gmail) */
+  @media (width <= 600px) {
+    body:has(#messagestack > div:not(.gm-leaving, .loading)) .gm-fab-compose {
+      inset-block-end: 80px;
+    }
   }
 
   /* hidden while rows are selected: the bulk toolbar takes the bottom edge */
