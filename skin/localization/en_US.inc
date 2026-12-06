@@ -26,6 +26,8 @@ $labels['errorloadingheaders'] = 'Could not load the headers';
 $labels['gm_anytime'] = 'Any time';
 $labels['hours'] = 'Hour';
 $labels['minutes'] = 'Minute';
+$labels['gm_shortcuts'] = 'Keyboard shortcuts';
+$labels['gm_shortcuts_on'] = 'Keyboard shortcuts on';
 $labels['clear'] = 'Clear';
 // empty reading / detail panes (watermark.html)
 $labels['gm_wm_mail'] = 'No message selected';

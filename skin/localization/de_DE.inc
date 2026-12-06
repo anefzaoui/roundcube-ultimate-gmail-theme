@@ -18,6 +18,8 @@ $labels['errorloadingheaders'] = 'Die Kopfzeilen konnten nicht geladen werden';
 $labels['gm_anytime'] = 'Beliebiger Zeitraum';
 $labels['hours'] = 'Stunde';
 $labels['minutes'] = 'Minute';
+$labels['gm_shortcuts'] = 'Tastenkombinationen';
+$labels['gm_shortcuts_on'] = 'Tastenkombinationen aktiviert';
 $labels['clear'] = 'Löschen';
 // empty reading / detail panes (watermark.html)
 $labels['gm_wm_mail'] = 'Keine Nachricht ausgewählt';
