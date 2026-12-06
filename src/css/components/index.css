@@ -9,6 +9,7 @@
 @import './quick-settings.css';
 @import './dialog.css';
 @import './toast.css';
+@import './shortcuts.css';
 @import './list.css';
 @import './mobile.css';
 @import './listing.css';
@@ -25,4 +26,3 @@
 @import './datetime.css';
 @import './tooltip.css';
 @import './ai.css';
-@import './shortcuts.css';
