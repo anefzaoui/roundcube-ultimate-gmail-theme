@@ -66,11 +66,10 @@ export function buildUI() {
 
     // ---- plugin ABI (Elastic names) ----
     switch_nav_list(elem) {
-      // managesieve: <a onclick="UI.switch_nav_list(this)"> toggles between filters/sets lists
-      const target = elem?.getAttribute('data-target') || elem?.dataset.target;
-      document
-        .querySelectorAll('#layout-sidebar .listbox')
-        .forEach((l) => l.classList.toggle('hidden', target && l.id !== target));
+      // managesieve's filter-set row (<div class="pagenav pagenav-list" onclick=…>): like
+      // Elastic, it opens and closes the set list that follows it (settings.css shows that
+      // list only while the row is .expanded)
+      elem?.classList?.toggle('expanded');
       return false;
     },
     smart_field_init(field) {

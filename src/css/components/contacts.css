@@ -262,6 +262,12 @@
     color: var(--color-on-surface-variant);
   }
 
+  /* read-only card: rows are one 20px text line, so the group name lines up with the type label
+     and value (the 10px above is for the edit form's 40px inputs) */
+  .readonly fieldset.contactfieldgroup > legend {
+    padding-top: 2px;
+  }
+
   fieldset.contactfieldgroup > .row {
     grid-column: 2;
     display: flex;

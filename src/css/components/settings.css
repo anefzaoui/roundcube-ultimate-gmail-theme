@@ -218,6 +218,11 @@
     transform: rotate(180deg);
   }
 
+  /* the set list stays folded under the row that names the current set (UI.switch_nav_list) */
+  #layout-list > .pagenav.pagenav-list:not(.expanded) + #filtersetslistbox {
+    display: none;
+  }
+
   #filtersetslistbox {
     flex: 0 0 auto;
     max-height: 200px;

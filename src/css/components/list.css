@@ -265,9 +265,11 @@
     display: none;
   }
 
+  /* --gm-date-w: the longest date in the list (mail.js syncDateWidth), so older dates
+     ("2026-11-28 23:27") are not cut and the attachment clips before them line up */
   table.messagelist:not(.records-table) td.subject > .date {
     order: 5;
-    flex: 0 0 72px;
+    flex: 0 0 var(--gm-date-w, 72px);
     justify-content: flex-end;
     font-size: var(--text-xs);
     color: var(--color-meta);
@@ -594,9 +596,11 @@
       margin: 0;
     }
 
+    /* from the row's end (left of the star), not from the date column's start, which moves
+       with the width of each row's date */
     table.messagelist:not(.records-table) td.subject > span.attachment {
       grid-area: flags;
-      justify-self: start;
+      justify-self: end;
       margin: 0 28px 0 0;
     }
 
@@ -615,7 +619,7 @@
   }
 
   @container message-pane (width <= 420px) {
-    .pagenav-text {
+    #layout-list .pagenav:not(.pagenav-list) .pagenav-text {
       display: none;
     }
   }

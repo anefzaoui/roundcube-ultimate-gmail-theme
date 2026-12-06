@@ -104,6 +104,26 @@ function decorateRow(row) {
   }
 }
 
+// One date column for the whole list: the widest date text on the page (measured with a Range,
+// which ignores the column's clipping). Read by list.css as --gm-date-w.
+let dateWidthQueued = false;
+function syncDateWidth() {
+  if (dateWidthQueued) return;
+  dateWidthQueued = true;
+  requestAnimationFrame(() => {
+    dateWidthQueued = false;
+    const table = document.getElementById('messagelist');
+    if (!table) return;
+    const range = document.createRange();
+    let widest = 0;
+    for (const date of table.querySelectorAll('td.subject > .date')) {
+      range.selectNodeContents(date);
+      widest = Math.max(widest, range.getBoundingClientRect().width);
+    }
+    if (widest) table.style.setProperty('--gm-date-w', `${Math.max(72, Math.ceil(widest) + 2)}px`);
+  });
+}
+
 // keep the read/unread hover action in sync with the row state
 function syncReadAction(uid) {
   const rc = window.rcmail;
@@ -303,7 +323,11 @@ export const mailUI = {
     const rc = window.rcmail;
     if (!rc || rc.env.task !== 'mail') return;
 
-    rc.addEventListener('insertrow', (e) => decorateRow(e.row));
+    rc.addEventListener('insertrow', (e) => {
+      decorateRow(e.row);
+      syncDateWidth();
+    });
+    rc.addEventListener('listupdate', syncDateWidth);
     rc.addEventListener('menu-open', (p) => {
       if (p?.name === 'messagelistmenu') return openListOptions();
       return undefined;
