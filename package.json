@@ -1,6 +1,6 @@
 {
   "name": "roundcube-ultimate-gmail-theme",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Gmail-like skin for Roundcube Webmail 1.7+ \u2014 Tailwind CSS v4, zero UI dependencies, light/dark, desktop + mobile.",
   "private": true,
   "type": "module",
