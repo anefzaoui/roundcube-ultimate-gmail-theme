@@ -21,7 +21,9 @@ const blocks = css
   .filter((b) => /^\s*roboto-flex-latin(-ext)?-wght-normal\s*\*\//.test(b));
 if (blocks.length !== files.length || blocks.some((b) => !b.includes('@font-face'))) {
   const found = blocks.length;
-  console.error(`fonts: expected ${files.length} @font-face blocks in ${SRC}/wght.css, got ${found}`);
+  console.error(
+    `fonts: expected ${files.length} @font-face blocks in ${SRC}/wght.css, got ${found}`
+  );
   process.exit(1);
 }
 const out = blocks
