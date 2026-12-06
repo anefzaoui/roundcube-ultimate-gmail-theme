@@ -171,6 +171,34 @@ reading/detail pane texts that `watermark.html` reads from its parent window) li
 `skin/localization/<lang>.inc` (`"localization": true` in `meta.json`; en_US is loaded first, so
 other languages fall back to English). Placeholders come from the field's own localized `<label>`.
 
+## Right-to-left
+
+Roundcube 1.7 sets `lang` on `<html>` but no direction, so `includes/layout.html` writes
+`dir="rtl"` itself when the session language is Arabic, Persian, Hebrew, Sorani Kurdish, Pashto,
+Sindhi, Uyghur, Urdu or Yiddish (`session:language`), on every page and frame, before first paint.
+
+- CSS uses logical properties (`margin-inline-start`, `inset-inline-end`, `border-start-start-radius`,
+  `text-align: start` …); physical left/right stay only where the geometry is symmetric (centred
+  pills). Screen-reader text and hidden fields are clipped in place: a far negative offset would
+  become a scrollable overflow that moves an RTL page out of view (`overflow-x: clip` on the root
+  is the safety net for plugins that still do it).
+- `components/rtl.css` holds what logical properties can't say: glyph pairs swapped through the
+  `--ico-*` variables (chevrons, arrows, undo/redo), the collapsed tree/thread toggles, switch
+  knobs, the drawer's slide, the thread indent guide. Icons that point in the reading direction
+  (reply, reply all, forward, send, move, logout, labels, lists) are flipped by
+  `src/css/generated/rtl-icons.css`, which `tools/build-rtl.mjs` writes at build time from every rule
+  that draws one of those glyphs; search, star, check, trash, clock are never mirrored.
+- JS that positions by coordinates asks `dir.js` (`isRtl()`): popup menus and submenus open towards
+  the reading direction, select lists and the date picker align with the field's start edge (the
+  date grid's arrow keys follow it), the list/preview divider drags the other way, compose windows
+  dock bottom-left (`inset-inline-end`). Core's thread indent (`padding-left` inline) becomes
+  `padding-inline-start` (`mail.js`).
+- Mail content: list subjects and names, the reading-pane subject and plain-text parts get
+  `dir="auto"`, so each reads in its own direction whatever the UI language; HTML parts keep the
+  sender's `dir`. TinyMCE starts right-to-left in an RTL UI and offers the directionality
+  plugin's LTR/RTL buttons.
+- Skin strings ship in Arabic (`ar`, `ar_SA`), Hebrew (`he_IL`) and Persian (`fa_IR`).
+
 ## Verification
 
 `tests/sweep.mjs` captures ~44 states × {light,dark} × {1440,390} with JS/HTTP errors into

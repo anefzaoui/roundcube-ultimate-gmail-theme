@@ -28,6 +28,7 @@ By **[Ahmed Nefzaoui](https://github.com/anefzaoui)** · `roundcube-ultimate-gma
 - 📬 **A Gmail-inspired inbox** — sender initials, read/unread states, stars, attachment indicators and row actions.
 - 🌗 **Quick settings** — the gear opens a side panel with list density (default, comfortable, compact), light, dark or system appearance and conversation view; colors stay coordinated across the main window, settings frames and editor.
 - 📱 **Desktop, tablet and phone layouts** — a collapsible desktop sidebar, mobile folder drawer and touch selection.
+- 🌍 **Right-to-left languages** — Arabic, Hebrew, Persian and Urdu get a mirrored layout: navigation on the right, compose window on the left, mirrored arrows and reply icons; each message reads in its own direction.
 - ✍️ **Floating compose window** — minimize, expand and keep your inbox in view while writing.
 - 💾 **Draft-aware closing** — save, discard or keep editing; a failed save leaves your message open.
 - ↩️ **Reply where you read** — Reply, Reply all and Forward buttons under each message, and attachments as cards with a download button.
