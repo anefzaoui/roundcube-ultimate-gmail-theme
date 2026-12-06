@@ -45,9 +45,19 @@ function run(cmd, prop) {
 function moveSelection(rc, delta) {
   const list = rc.message_list;
   if (!list) return run(delta > 0 ? 'nextmessage' : 'previousmessage');
-  // j = older (next row down), k = newer, like Gmail with the default newest-first order;
-  // the list widget's own arrow-key handling (selects the first row when none is selected)
-  list.use_arrow_key(delta > 0 ? 40 : 38);
+  // j = older (next row down), k = newer, like Gmail with the default newest-first order. The
+  // list widget's arrow keys only move its focus in checkbox mode, so the row is selected here
+  // (which opens it in the preview pane, as Gmail's j/k do); none selected yet → the first row.
+  const current =
+    list.get_single_selection() || (list.get_selection().length ? list.last_selected : null);
+  const row = current
+    ? delta > 0
+      ? list.get_next_row(current)
+      : list.get_prev_row(current)
+    : list.rows[list.get_first_row()];
+  if (!row) return false;
+  list.select_row(row.uid, false, false);
+  list.scrollto(row.uid);
   return true;
 }
 

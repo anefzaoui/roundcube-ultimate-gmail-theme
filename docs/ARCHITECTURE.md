@@ -50,7 +50,7 @@ Core overrides (`core-overrides.js`):
 Keyboard shortcuts (`shortcuts.js`): Gmail's keys (c, /, j/k, o, u, e, #, !, r, a, f, s, x, ⇧i,
 ⇧u, g then i/t/d/c), off until the user turns them on in the sheet that "?" (or the apps menu)
 opens; skin cookie `gmShortcuts`. Each key runs a core command (`plugin.archive`,
-`plugin.markasjunk.junk` only when those plugins are on) or the list widget's own arrow handling;
+`plugin.markasjunk.junk` only when those plugins are on) or the list widget's own row navigation (`get_next_row`, `select_row`);
 keys typed in fields, the editor or a dialog are ignored, and the preview frame forwards keys to
 the main window. Snackbars drop the status glyph for plain notices and draw core's own action
 links (contact delete "Undo") as text buttons.
