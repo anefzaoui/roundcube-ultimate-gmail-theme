@@ -133,6 +133,12 @@ cloud_upload
 description
 picture_as_pdf
 code
+# markdown_editor plugin toolbar (plugin-overrides.css)
+strikethrough_s
+format_h1
+format_h2
+format_h3
+format_h4
 # extra originals (aliases above keep their alias name too)
 snooze
 alarm

@@ -317,3 +317,73 @@ html.dark-mode #tb-label-menu a.label4 {
 html.dark-mode #tb-label-menu a.label5 {
   color: #f6a5ef !important;
 }
+
+/* markdown_editor (core plugin, Roundcube 1.7): its CodeMirror toolbar writes Font Awesome
+   code points as text, and Elastic's icon font isn't loaded with this skin. Hide the text and
+   draw Material Symbols instead. */
+html #markdown-editor-container .codemirror-toolbar .fa-icon {
+  font-size: 0;
+  color: var(--color-on-surface-variant);
+}
+html #markdown-editor-container .codemirror-toolbar .fa-icon::before {
+  font-family: var(--font-icons);
+  font-size: 20px;
+  line-height: 1;
+}
+html #markdown-editor-container .codemirror-toolbar .toolbar-button-separator::before {
+  content: '';
+  width: 1px;
+  height: 18px;
+  background: var(--color-outline-variant);
+}
+html #markdown-editor-container .codemirror-toolbar .toolbar-button-bold::before {
+  content: var(--ico-format-bold);
+}
+html #markdown-editor-container .codemirror-toolbar .toolbar-button-italic::before {
+  content: var(--ico-format-italic);
+}
+html #markdown-editor-container .codemirror-toolbar .toolbar-button-strike::before {
+  content: var(--ico-strikethrough-s);
+}
+html #markdown-editor-container .codemirror-toolbar .toolbar-button-h1::before {
+  content: var(--ico-format-h1);
+}
+html #markdown-editor-container .codemirror-toolbar .toolbar-button-h2::before {
+  content: var(--ico-format-h2);
+}
+html #markdown-editor-container .codemirror-toolbar .toolbar-button-h3::before {
+  content: var(--ico-format-h3);
+}
+html #markdown-editor-container .codemirror-toolbar .toolbar-button-h4::before {
+  content: var(--ico-format-h4);
+}
+html #markdown-editor-container .codemirror-toolbar .toolbar-button-blockquote::before {
+  content: var(--ico-format-quote);
+}
+html #markdown-editor-container .codemirror-toolbar .toolbar-button-ordered_list::before {
+  content: var(--ico-format-list-numbered);
+}
+html #markdown-editor-container .codemirror-toolbar .toolbar-button-unordered_list::before {
+  content: var(--ico-format-list-bulleted);
+}
+html #markdown-editor-container .codemirror-toolbar .toolbar-button-link::before {
+  content: var(--ico-link);
+}
+html #markdown-editor-container .codemirror-toolbar .toolbar-button-undo::before {
+  content: var(--ico-undo);
+}
+html #markdown-editor-container .codemirror-toolbar .toolbar-button-redo::before {
+  content: var(--ico-redo);
+}
+html #markdown-editor-container .codemirror-toolbar .toolbar-button-quit::before {
+  content: var(--ico-close);
+}
+html #markdown-editor-container .codemirror-toolbar .toolbar-button-help::before {
+  content: var(--ico-help);
+}
+html #markdown-editor-container .codemirror-toolbar .toolbar-button-preview::before {
+  content: var(--ico-visibility);
+}
+html #markdown-editor-container .codemirror-toolbar .fa-icon.active {
+  color: var(--color-primary);
+}
