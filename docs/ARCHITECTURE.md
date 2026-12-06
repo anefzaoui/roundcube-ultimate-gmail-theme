@@ -80,6 +80,11 @@ before the plugin's own `skins/` folder (and, through `extends`, before Elastic'
   by cloning toolbar/menu items by selector; Elastic's `functions.js` points at `#toolbar-menu`,
   ours points at `#mailtoolbar`, `#message-menu`, `#addressbooktoolbar`, … and styles the menu.
 
+- `markdown_editor` (core, 1.7) adds its button to Elastic's plain-text `.editor-toolbar`:
+  `compose.html` keeps that container (`.gm-editor-toolbar`, hidden while empty or in HTML mode), and
+  `plugin-overrides.css` draws its CodeMirror toolbar with Material Symbols (it writes Font Awesome
+  code points and Elastic's icon font is not loaded).
+
 Plugin quirks that need JS rather than CSS live in `mail.js` (authres PNG → glyphs, scheduled
 sending row) and `plugin-overrides.css` (unlayered, see above).
 
