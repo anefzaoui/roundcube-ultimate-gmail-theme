@@ -92,10 +92,19 @@
     }
   }
 
-  /* numbers, addresses and dates that must not be reordered by the surrounding RTL text */
+  /* text that must not be reordered by the surrounding RTL: addresses, phone numbers and
+     numeric dates read left-to-right ("+1 555 0118", "2026-11-25 23:27"), while a date with a
+     word in it ("اليوم 00:42") still reads right-to-left: plaintext takes the direction of the
+     first strong character and falls back to left-to-right for digits only */
   html[dir='rtl'] .rcmContactAddress,
   html[dir='rtl'] input[type='email'],
-  html[dir='rtl'] .gm-account-email {
+  html[dir='rtl'] input[type='tel'],
+  html[dir='rtl'] .gm-account-email,
+  html[dir='rtl'] a[href^='mailto:'],
+  html[dir='rtl'] a[href^='tel:'],
+  html[dir='rtl'] table.messagelist td.subject > .date,
+  html[dir='rtl'] #message-header .header-summary .date,
+  html[dir='rtl'] .gm-msg-date {
     unicode-bidi: plaintext;
   }
 }
