@@ -38,6 +38,7 @@ By **[Ahmed Nefzaoui](https://github.com/anefzaoui)** · `roundcube-ultimate-gma
 - 🔎 **Search chips** — after a search, one tap narrows the results to unread, flagged or with attachment, or to a date range.
 - 📇 **Contacts** — letter avatars, contact forms, photo upload/removal and address-book navigation.
 - 🧩 **Plugin styling** — integrations for labels, snoozing, scheduled sending, filters and more when their plugins are installed.
+- ⌨️ **Keyboard shortcuts** — Gmail's keys for compose, search, moving through the list, archive, delete, reply and more; press ? for the list and the on/off switch.
 - 🪄 **Optional AI tools** — compose assistance and message summaries through the separate `gm_core` companion plugin.
 - 🖼️ **Optional sender photos** — contact photos and additional avatar sources through the separate `gm_avatars` plugin.
 
