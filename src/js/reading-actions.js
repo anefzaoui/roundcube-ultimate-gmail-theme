@@ -41,7 +41,8 @@ function decorateAttachments(rc) {
     preview.setAttribute('aria-hidden', 'true');
     preview.innerHTML = `<i class="ico ${glyphFor(li)}"></i>`;
     li.prepend(preview);
-    if (!part || !rc.commands?.['download-attachment']) continue;
+    // (the skin boots before rcmail.init() enables commands; core checks the command on click)
+    if (!part) continue;
     const dl = document.createElement('button');
     dl.type = 'button';
     dl.className = 'gm-icon-btn gm-att-download';
