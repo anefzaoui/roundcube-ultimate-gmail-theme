@@ -24,9 +24,6 @@
         <roundcube:if condition="config:support_url" />
             <a href="<roundcube:var name='config:support_url' />" target="_blank" rel="noopener" class="gm-icon-btn" title="<roundcube:label name="support" />"><i class="ico ico-lg ico-help" aria-hidden="true"></i></a>
         <roundcube:endif />
-        <roundcube:if condition="config:dark_mode_support" />
-            <a href="#theme" class="gm-icon-btn" id="theme-toggle" role="button" title="<roundcube:label name="darkmode" />" onclick="return UI.theme.cycle()"><i class="ico ico-lg ico-dark-mode" aria-hidden="true"></i></a>
-        <roundcube:endif />
         <roundcube:button command="settings" type="link" class="gm-icon-btn gm-icon-settings" classSel="gm-icon-btn gm-icon-settings selected" title="settings" label="settings" innerclass="voice" />
         <a href="#apps" class="gm-icon-btn" id="apps-toggle" role="button" title="<roundcube:label name="menu" />" data-popup="apps-menu"><i class="ico ico-lg ico-apps" aria-hidden="true"></i></a>
         <!-- anchor for identity_switch: it splices its account dropdown before this exact span -->

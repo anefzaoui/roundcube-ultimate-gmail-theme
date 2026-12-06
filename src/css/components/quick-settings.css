@@ -1,0 +1,202 @@
+/* Quick settings side panel (quick-settings.js): opened by the header's gear, docked on the end
+   side under the header like Gmail's: rounded surface, "See all settings", then radio groups with
+   small drawings of each density. Logical properties only (mirrors in right-to-left). */
+@layer components {
+  .gm-qs {
+    position: fixed;
+    inset-block: var(--spacing-header) 16px;
+    inset-inline-end: 16px;
+    z-index: 800;
+    display: flex;
+    flex-direction: column;
+    width: min(var(--spacing-panel-w), calc(100vw - 32px));
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    color: var(--color-on-surface);
+    box-shadow: var(--shadow-menu);
+    outline: none;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition:
+      opacity 150ms var(--ease-standard),
+      transform 200ms var(--ease-emphasized),
+      visibility 0s linear 200ms;
+  }
+
+  html.dark-mode .gm-qs {
+    background: var(--color-surface-container-high);
+  }
+
+  .gm-qs.gm-open {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition:
+      opacity 150ms var(--ease-standard),
+      transform 200ms var(--ease-emphasized);
+  }
+
+  .gm-qs-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-block: 12px 4px;
+    padding-inline: 24px 12px;
+  }
+
+  .gm-qs-title {
+    flex: 1;
+    margin: 0;
+    font-size: var(--text-lg);
+    line-height: var(--text-lg--line-height);
+    font-weight: 400;
+  }
+
+  .gm-qs-body {
+    flex: 1;
+    overflow: auto;
+    padding-block: 4px 16px;
+    padding-inline: 24px;
+  }
+
+  .gm-qs-all {
+    width: 100%;
+    justify-content: center;
+    margin-block: 8px 4px;
+  }
+
+  .gm-qs-group {
+    margin: 0;
+    padding-block: 16px 4px;
+    padding-inline: 0;
+    border: 0;
+    border-block-start: 1px solid var(--color-outline-variant);
+    margin-block-start: 16px;
+  }
+
+  .gm-qs-legend {
+    padding: 0;
+    margin-block-end: 8px;
+    font-size: var(--text-xs);
+    line-height: var(--text-xs--line-height);
+    font-weight: 500;
+    letter-spacing: 0.1px;
+    text-transform: uppercase;
+    color: var(--color-on-surface-variant);
+  }
+
+  .gm-qs-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 40px;
+    cursor: pointer;
+  }
+
+  .gm-qs-option-text {
+    flex: 1;
+    font-size: var(--text-base);
+  }
+
+  .gm-qs-option input[type='radio'] {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    accent-color: var(--color-primary);
+  }
+
+  .gm-qs-switch {
+    justify-content: space-between;
+  }
+
+  /* density drawings: three list rows at each density */
+  .gm-qs-thumb {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    width: 56px;
+    padding: 4px;
+    border: 1px solid var(--color-outline-variant);
+    border-radius: var(--radius-xs);
+    background: var(--color-surface-container-low);
+  }
+
+  .gm-qs-option:has(input:checked) .gm-qs-thumb {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 1px var(--color-primary);
+  }
+
+  .gm-qs-thumb-row {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    height: 9px;
+  }
+
+  .gm-qs-thumb-row > i {
+    flex: none;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--color-primary);
+    opacity: 0.6;
+  }
+
+  .gm-qs-thumb-row > b {
+    flex: 1;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--color-outline);
+  }
+
+  .gm-qs-thumb-comfortable .gm-qs-thumb-row > i,
+  .gm-qs-thumb-compact .gm-qs-thumb-row > i {
+    width: 5px;
+    height: 5px;
+    border-radius: 1px;
+    background: var(--color-outline);
+  }
+
+  .gm-qs-thumb-compact {
+    gap: 1px;
+  }
+
+  .gm-qs-thumb-compact .gm-qs-thumb-row {
+    height: 7px;
+  }
+
+  /* phones: a sheet over the whole width */
+  @media (width <= 480px) {
+    .gm-qs {
+      inset-block: 56px 0;
+      inset-inline: 0;
+      width: auto;
+      border-end-start-radius: 0;
+      border-end-end-radius: 0;
+    }
+  }
+
+  /* ---- list densities (html.density-*, set before first paint by layout.html) ----
+     Default: letter avatars, two-line rows in a narrow pane. Comfortable: no avatars, the same
+     roomy rows. Compact: no avatars, tight rows (rules in list.css). */
+  html.density-comfortable table.messagelist:not(.records-table) .gm-avatar-initial {
+    display: none;
+  }
+
+  html.density-comfortable table.messagelist:not(.records-table) > tbody > tr {
+    height: 48px;
+  }
+
+  @container message-pane (width <= 620px) {
+    html.density-comfortable table.messagelist:not(.records-table) > tbody > tr {
+      height: 64px;
+    }
+
+    html.density-comfortable table.messagelist:not(.records-table) td.subject {
+      grid-template-columns: 0 minmax(0, 1fr) auto;
+      column-gap: 8px;
+    }
+  }
+}
